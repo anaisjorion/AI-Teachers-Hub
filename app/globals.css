@@ -31,7 +31,7 @@ button { cursor: pointer; }
 
 /* ---------- En-tête et menu ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.site-header-inner { max-width: 1400px; margin: 0 auto; padding-inline: 16px; min-height: var(--header-h); display: flex; align-items: center; gap: 20px; }
+.site-header-inner { max-width: 1600px; margin: 0 auto; padding-inline: 16px; min-height: var(--header-h); display: flex; align-items: center; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; flex: none; }
 .brand-mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 15px; letter-spacing: .02em; }
 
@@ -39,8 +39,8 @@ button { cursor: pointer; }
 .nav-toggle { display: none; }
 .nav-list, .sub { list-style: none; margin: 0; padding: 0; }
 .nav-list { display: flex; align-items: center; gap: 2px; }
-.nav-item { position: relative; display: flex; align-items: center; }
-.nav-item > a { display: block; padding: 10px 8px; font-size: 13.5px; font-weight: 600; letter-spacing: .01em; color: var(--ink); text-decoration: none; border-radius: 8px; white-space: nowrap; }
+.nav-item { position: relative; display: flex; align-items: center; flex-shrink: 0; }
+.nav-item > a { display: block; padding: 10px 6px; font-size: 13.5px; font-weight: 600; letter-spacing: 0; color: var(--ink); text-decoration: none; border-radius: 8px; white-space: nowrap; }
 .nav-item > a:hover { background: var(--soft); }
 .nav-item > a.is-active { color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue); border-radius: 0; }
 .sub-toggle { border: 0; background: none; padding: 10px 4px; margin-left: -6px; color: var(--mut); font-size: 13px; line-height: 1; border-radius: 6px; }
@@ -50,17 +50,33 @@ button { cursor: pointer; }
 .sub a:hover, .sub a[aria-current='page'] { background: var(--soft); color: var(--blue); }
 .has-sub:hover > .sub, .has-sub:focus-within > .sub, .has-sub.sub-open > .sub { display: block; }
 
-@media (max-width: 1240px) {
+/* Copie invisible du menu, qui sert à mesurer sa largeur réelle (components/Nav.jsx). */
+.nav-measure { position: absolute; top: 0; left: 0; width: max-content; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+
+/* Menu replié derrière le bouton « Menu » : quand le menu complet ne tient pas sur une ligne… */
+.nav.is-compact .nav-toggle { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 600; min-height: 44px; }
+.nav.is-compact .nav-list { display: none; position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 16px 18px; flex-direction: column; align-items: stretch; max-height: calc(100vh - var(--header-h)); overflow-y: auto; box-shadow: 0 20px 40px -20px rgba(13, 26, 74, .35); }
+.nav.is-compact .nav-list.is-open { display: flex; }
+.nav.is-compact .nav-list .nav-item { flex-wrap: wrap; }
+.nav.is-compact .nav-list .nav-item > a { flex: 1; font-size: 16px; padding: 12px 10px; }
+.nav.is-compact .nav-list .nav-item > a.is-active { box-shadow: inset 4px 0 0 var(--blue); border-radius: 0; }
+.nav.is-compact .nav-list .sub-toggle { padding: 12px 14px; font-size: 16px; }
+.nav.is-compact .nav-list .sub { position: static; display: none; box-shadow: none; border: 0; border-left: 2px solid var(--line); border-radius: 0; margin: 0 0 6px 12px; padding: 0 0 0 8px; min-width: 0; width: 100%; }
+.nav.is-compact .nav-list .has-sub:hover > .sub, .nav.is-compact .nav-list .has-sub:focus-within > .sub { display: none; }
+.nav.is-compact .nav-list .has-sub.sub-open > .sub { display: block; }
+
+/* …et, en attendant le JavaScript, sur les petits écrans. */
+@media (max-width: 760px) {
   .nav-toggle { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 600; min-height: 44px; }
   .nav-list { display: none; position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 16px 18px; flex-direction: column; align-items: stretch; max-height: calc(100vh - var(--header-h)); overflow-y: auto; box-shadow: 0 20px 40px -20px rgba(13, 26, 74, .35); }
   .nav-list.is-open { display: flex; }
-  .nav-item { flex-wrap: wrap; }
-  .nav-item > a { flex: 1; font-size: 16px; padding: 12px 10px; }
-  .nav-item > a.is-active { box-shadow: inset 4px 0 0 var(--blue); border-radius: 0; }
-  .sub-toggle { padding: 12px 14px; font-size: 16px; }
-  .sub { position: static; display: none; box-shadow: none; border: 0; border-left: 2px solid var(--line); border-radius: 0; margin: 0 0 6px 12px; padding: 0 0 0 8px; min-width: 0; width: 100%; }
-  .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: none; }
-  .has-sub.sub-open > .sub { display: block; }
+  .nav-list .nav-item { flex-wrap: wrap; }
+  .nav-list .nav-item > a { flex: 1; font-size: 16px; padding: 12px 10px; }
+  .nav-list .nav-item > a.is-active { box-shadow: inset 4px 0 0 var(--blue); border-radius: 0; }
+  .nav-list .sub-toggle { padding: 12px 14px; font-size: 16px; }
+  .nav-list .sub { position: static; display: none; box-shadow: none; border: 0; border-left: 2px solid var(--line); border-radius: 0; margin: 0 0 6px 12px; padding: 0 0 0 8px; min-width: 0; width: 100%; }
+  .nav-list .has-sub:hover > .sub, .nav-list .has-sub:focus-within > .sub { display: none; }
+  .nav-list .has-sub.sub-open > .sub { display: block; }
 }
 
 /* ---------- Bandeau de titre ---------- */
