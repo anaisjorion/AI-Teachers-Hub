@@ -102,5 +102,5 @@ L'entrée « Autres » de Google Sites n'est **pas** une page : Google la crée 
 2. ✅ Installer Node.js et Git
 3. ✅ Harnais : ce fichier, la référence et les tests
 4. ✅ Créer le site Next.js avec le même contenu
-5. Firebase : créer le projet et y ranger les prompts
+5. ✅ Firebase : créer le projet et y ranger les prompts (projet `ai-hub-9b889`, Firestore en europe-west1)
 6. Lancer le site sur l'ordinateur et le comparer à l'original
