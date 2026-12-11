@@ -1,0 +1,117 @@
+/* AI Hub — styles généraux.
+   Couleurs reprises des applications d'origine : cobalt #2346d8, corail #ff6b4a, bleu pâle pour les surfaces. */
+:root {
+  --bg: #ffffff;
+  --ink: #11152a;
+  --mut: #4a5170;
+  --blue: #2346d8;
+  --navy: #0d1a4a;
+  --soft: #eef1ff;
+  --line: #d3d9f2;
+  --cor: #ff6b4a;
+  --card: #ffffff;
+  --radius: 16px;
+  --header-h: 68px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+html { scroll-padding-top: calc(var(--header-h) + 16px); }
+body { background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.6; overflow-x: clip; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+a { color: var(--blue); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(5vw, 16px); }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; }
+.skip:focus { left: 8px; }
+
+/* ---------- En-tête et menu ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.site-header-inner { max-width: 1400px; margin: 0 auto; padding-inline: 16px; min-height: var(--header-h); display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; flex: none; }
+.brand-mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 15px; letter-spacing: .02em; }
+
+.nav { margin-left: auto; }
+.nav-toggle { display: none; }
+.nav-list, .sub { list-style: none; margin: 0; padding: 0; }
+.nav-list { display: flex; align-items: center; gap: 2px; }
+.nav-item { position: relative; display: flex; align-items: center; }
+.nav-item > a { display: block; padding: 10px 8px; font-size: 13.5px; font-weight: 600; letter-spacing: .01em; color: var(--ink); text-decoration: none; border-radius: 8px; white-space: nowrap; }
+.nav-item > a:hover { background: var(--soft); }
+.nav-item > a.is-active { color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue); border-radius: 0; }
+.sub-toggle { border: 0; background: none; padding: 10px 4px; margin-left: -6px; color: var(--mut); font-size: 13px; line-height: 1; border-radius: 6px; }
+.sub-toggle:hover { background: var(--soft); }
+.sub { display: none; position: absolute; top: 100%; left: 0; min-width: 290px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px; box-shadow: 0 18px 40px -18px rgba(13, 26, 74, .35); }
+.sub a { display: block; padding: 9px 12px; border-radius: 9px; color: var(--ink); text-decoration: none; font-size: 15px; }
+.sub a:hover, .sub a[aria-current='page'] { background: var(--soft); color: var(--blue); }
+.has-sub:hover > .sub, .has-sub:focus-within > .sub, .has-sub.sub-open > .sub { display: block; }
+
+@media (max-width: 1240px) {
+  .nav-toggle { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 600; min-height: 44px; }
+  .nav-list { display: none; position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 16px 18px; flex-direction: column; align-items: stretch; max-height: calc(100vh - var(--header-h)); overflow-y: auto; box-shadow: 0 20px 40px -20px rgba(13, 26, 74, .35); }
+  .nav-list.is-open { display: flex; }
+  .nav-item { flex-wrap: wrap; }
+  .nav-item > a { flex: 1; font-size: 16px; padding: 12px 10px; }
+  .nav-item > a.is-active { box-shadow: inset 4px 0 0 var(--blue); border-radius: 0; }
+  .sub-toggle { padding: 12px 14px; font-size: 16px; }
+  .sub { position: static; display: none; box-shadow: none; border: 0; border-left: 2px solid var(--line); border-radius: 0; margin: 0 0 6px 12px; padding: 0 0 0 8px; min-width: 0; width: 100%; }
+  .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: none; }
+  .has-sub.sub-open > .sub { display: block; }
+}
+
+/* ---------- Bandeau de titre ---------- */
+.hero { position: relative; color: #fff; background:
+    radial-gradient(circle at 18% 30%, rgba(255, 255, 255, .16) 0 1.5px, transparent 2.5px) 0 0 / 46px 46px,
+    radial-gradient(circle at 70% 65%, rgba(159, 176, 255, .22) 0 1.5px, transparent 2.5px) 0 0 / 64px 64px,
+    linear-gradient(120deg, var(--navy) 0%, #15308f 55%, var(--blue) 100%);
+  padding-block: clamp(48px, 9vw, 110px); overflow: hidden; }
+.hero::after { content: ''; position: absolute; inset: auto -10% -60% 40%; height: 120%; background: radial-gradient(closest-side, rgba(255, 107, 74, .28), transparent); pointer-events: none; }
+.hero h1 { position: relative; margin: 0; font-size: clamp(32px, 5.2vw, 60px); max-width: 22ch; }
+.hero-sub { position: relative; margin: 14px 0 0; color: #dfe5ff; font-size: 18px; }
+.hero.is-small { padding-block: clamp(36px, 6vw, 70px); }
+.hero.is-small h1 { font-size: clamp(28px, 4vw, 46px); }
+
+/* ---------- Texte des pages ---------- */
+.prose { max-width: 800px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) max(5vw, 16px) 72px; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { font-size: clamp(24px, 2.6vw, 30px); margin: 1.8em 0 .5em; }
+.prose h3 { font-size: 21px; margin: 1.6em 0 .4em; }
+.prose p { margin: 0 0 1em; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1.1em; }
+.prose li { margin: .3em 0; }
+.prose li > p { margin: 0; }
+.prose strong { font-weight: 700; }
+.prose table { border-collapse: collapse; width: 100%; margin: 1em 0 1.6em; font-size: 16px; }
+.prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { background: var(--soft); font-weight: 700; }
+.coming { color: var(--mut); font-style: italic; }
+
+/* Bouton (ex. « Click here to share a file ») */
+.prose a[href^='https://docs.google.com/forms'] { display: inline-block; background: var(--cor); color: #1a0b05; font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 999px; }
+
+/* ---------- Pied de page ---------- */
+.site-footer { border-top: 1px solid var(--line); background: var(--soft); color: var(--mut); font-size: 15px; padding-block: 28px; }
+
+/* ---------- Fiches outils (AI TOOLS) ---------- */
+.tools { max-width: 1180px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) max(5vw, 16px) 72px; }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; align-items: start; }
+.fiche { border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 22px; border-top: 8px solid var(--blue); }
+.fiche h2 { margin: 0 0 8px; font-size: 24px; }
+.fiche-intro p { margin: 0 0 6px; color: var(--mut); }
+.fiche-intro a { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--blue); }
+.fiche details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.fiche summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.fiche-body { font-size: 16px; }
+.fiche-body h3 { font-size: 15px; letter-spacing: .03em; color: var(--blue); margin: 1.4em 0 .4em; }
+.fiche-body ul { padding-left: 1.2em; margin: 0 0 1em; }
+.fiche-body p { margin: 0 0 .8em; }
+.recap-table { margin-top: 48px; }
+.recap-table h1 { font-size: clamp(24px, 2.6vw, 32px); margin: 0 0 12px; }
+.recap-table table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.recap-table th, .recap-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.recap-table th { background: var(--soft); }
+.recap-scroll { overflow-x: auto; }

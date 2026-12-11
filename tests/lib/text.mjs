@@ -63,7 +63,9 @@ export function htmlToText(html) {
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<template\b[\s\S]*?<\/template>/gi, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
+    // Les commentaires HTML sont invisibles et ne séparent pas les mots
+    // (React en insère entre deux morceaux de texte : « (<!-- -->30<!-- --> outils) »).
+    .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(br|\/p|\/div|\/li|\/h[1-6]|\/td|\/th|\/tr)\b[^>]*>/gi, ' ')
     .replace(/<[^>]+>/g, '');
   return normalize(decodeEntities(body));

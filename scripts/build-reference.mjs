@@ -124,10 +124,17 @@ write('prompts.json', {
 
 const chooserHtml = read('embeds/ai-tools__quel-outil-choisir__6aea34d3c0080b6_22.html');
 const ch = evalData(scriptOf(chooserHtml), 'const TOOLS=', 'const esc=', ['TOOLS', 'Q', 'NEED', 'SK', 'AGE', 'PRICE', 'ECO']);
+// Dans l'original, le script remplace aussitôt le texte du bouton « catalogue » :
+//   document.getElementById('catSum').textContent='Voir tout le catalogue ('+TOOLS.length+' outils)'
+// La référence garde donc le texte réellement affiché aux visiteurs.
+const chooserVisible = chooserHtml.replace(
+  /(<summary id="catSum">)[\s\S]*?(<\/summary>)/,
+  `$1Voir tout le catalogue (${ch.TOOLS.length} outils)$2`,
+);
 write('tool-chooser.json', {
   source: 'embeds/ai-tools__quel-outil-choisir__6aea34d3c0080b6_22.html',
   route: '/ai-tools/quel-outil-choisir',
-  staticBlocks: staticBlocks(chooserHtml),
+  staticBlocks: staticBlocks(chooserVisible),
   tools: ch.TOOLS,
   questions: ch.Q,
   labels: { needs: ch.NEED, skills: ch.SK, ages: ch.AGE, prices: ch.PRICE, ecosystems: ch.ECO },

@@ -42,6 +42,24 @@ npm run reference     # régénère tests/reference/ à partir de source/
 - Les tests de pages (`tests/site.test.mjs`) lisent le site construit en **export statique** dans `out/`. Next.js doit donc rester configuré avec `output: 'export'`, sinon ces tests ne peuvent rien vérifier.
 - Les données des applications doivent se trouver dans `content/prompts.json` (envoyé ensuite dans Firestore) et `content/tools.json`, avec la même structure que `tests/reference/prompts.json` et `tests/reference/tool-chooser.json`. `tests/data.test.mjs` compare ces fichiers champ par champ.
 
+## Organisation du site
+
+| Dossier | Rôle |
+|---|---|
+| `content/pages/*.md` | Texte de chaque page (copié de `source/pages/`). C'est ici qu'on modifie une page. |
+| `content/fiches/*.md` | Fiches outils de la page AI TOOLS (numérotées dans l'ordre d'origine) et `audition.md` |
+| `content/prompts.json` | Banque de prompts (compétences, variables, 35 prompts, relances). Sera envoyée dans Firestore. |
+| `content/tools.json` | Catalogue de l'assistant « Quel outil choisir ? » |
+| `app/` | Pages Next.js : `page.jsx` (accueil) et `[...slug]/page.jsx` (toutes les autres) |
+| `components/` | Menu, mise en page, fiches, `PromptLibrary` et `ToolChooser` (reproductions fidèles des applications d'origine) |
+| `lib/content.js`, `lib/nav.js` | Lecture du contenu, menu |
+
+```
+npm run dev     # site de travail sur http://localhost:3000
+npm run build   # construit le site complet dans out/
+npm run check   # construit puis lance tous les tests
+```
+
 ## Adresses des pages
 
 L'adresse d'une page est le chemin Google Sites **sans accents**. L'accueil devient `/`. La liste complète est dans `tests/reference/pages.json` (champ `route`). Exemples :
@@ -76,6 +94,6 @@ L'entrée « Autres » de Google Sites n'est **pas** une page : Google la crée 
 1. ✅ Copier le contenu du site d'origine (`source/`)
 2. ✅ Installer Node.js et Git
 3. ✅ Harnais : ce fichier, la référence et les tests
-4. Créer le site Next.js avec le même contenu
+4. ✅ Créer le site Next.js avec le même contenu
 5. Firebase : créer le projet et y ranger les prompts
 6. Lancer le site sur l'ordinateur et le comparer à l'original
