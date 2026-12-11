@@ -1,0 +1,600 @@
+{
+  "source": "embeds/prompt-library__402a8d8b5b74adbc_0.html",
+  "route": "/prompt-library",
+  "staticBlocks": [
+    "Banque de prompts pour les cours de langues",
+    "Décrivez votre classe une fois : chaque prompt se complète automatiquement. Choisissez une fiche, ajustez-la, copiez-la et collez-la dans ChatGPT, Copilot, Gemini, Le Chat ou Claude.",
+    "Ma classe",
+    "Pour un résultat de qualité",
+    "Relisez toujours le résultat : l'IA peut se tromper sur un accord, un article ou une réponse du corrigé.",
+    "Ne collez jamais le nom d'un élève ni de données personnelles dans une IA.",
+    "Le premier résultat est un brouillon : demandez des ajustements avec les relances ci-contre.",
+    "Les textes générés sont fictifs ; pour des documents authentiques, partez d'une source réelle et utilisez les prompts « d'après un texte fourni ».",
+    "Pour la mise en page, demandez « présente-le en tableau » puis copiez-le dans Word ou Google Docs.",
+    "Relances utiles"
+  ],
+  "categories": [
+    {
+      "id": "gram",
+      "label": "Grammaire",
+      "color": "#2346d8"
+    },
+    {
+      "id": "voc",
+      "label": "Vocabulaire",
+      "color": "#e0632f"
+    },
+    {
+      "id": "co",
+      "label": "Audition",
+      "color": "#0f8a8a"
+    },
+    {
+      "id": "ce",
+      "label": "Lecture",
+      "color": "#7b4fd6"
+    },
+    {
+      "id": "eo",
+      "label": "Expression orale",
+      "color": "#d23d6e"
+    },
+    {
+      "id": "ee",
+      "label": "Expression écrite",
+      "color": "#c48a00"
+    },
+    {
+      "id": "ev",
+      "label": "Évaluation et différenciation",
+      "color": "#4b5875"
+    }
+  ],
+  "commonVariables": [
+    {
+      "key": "langue",
+      "label": "Langue"
+    },
+    {
+      "key": "niveau",
+      "label": "Niveau"
+    },
+    {
+      "key": "public",
+      "label": "Public"
+    },
+    {
+      "key": "theme",
+      "label": "Thème"
+    }
+  ],
+  "prompts": [
+    {
+      "order": 1,
+      "category": "gram",
+      "title": "Exercice progressif sur un point de grammaire",
+      "description": "De la reconnaissance à la production guidée, avec corrigé et erreurs fréquentes.",
+      "fields": [
+        {
+          "key": "point",
+          "label": "Point de grammaire",
+          "example": "le present perfect"
+        },
+        {
+          "key": "n",
+          "label": "Nombre de phrases",
+          "example": "15"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} expérimenté qui conçoit des exercices pour des {public}, niveau {niveau} du CECRL.\n\nCrée un exercice progressif sur ce point de grammaire : {point}.\n\nContraintes :\n- {n} phrases en {langue}, toutes liées au thème « {theme} » et proches du quotidien de ce public.\n- Trois étapes de difficulté croissante :\n  1) Reconnaissance : choisir la bonne forme parmi deux propositions.\n  2) Transformation : mettre l'élément entre parenthèses à la bonne forme.\n  3) Production guidée : compléter librement le début de phrase en utilisant le point travaillé.\n- Vocabulaire limité au niveau {niveau}. Aux étapes 1 et 2, une seule réponse correcte possible : vérifie chaque phrase.\n- Consignes en français, courtes et claires, avec un exemple résolu par étape.\n\nPrésente dans cet ordre :\n1. La fiche élève, prête à imprimer.\n2. Le corrigé complet (pour l'étape 3, des exemples de réponses acceptables).\n3. Trois erreurs fréquentes des élèves francophones sur ce point, chacune avec une explication simple.",
+      "tip": "Si le résultat est trop facile, relancez : « Rends l'étape 3 plus exigeante. »"
+    },
+    {
+      "order": 2,
+      "category": "gram",
+      "title": "Découverte inductive d'une règle",
+      "description": "Un court texte truffé d'exemples et des questions qui amènent les élèves à formuler la règle eux-mêmes.",
+      "fields": [
+        {
+          "key": "point",
+          "label": "Point de grammaire",
+          "example": "le comparatif et le superlatif"
+        }
+      ],
+      "template": "Tu es un didacticien des langues qui privilégie l'approche inductive.\n\nPour des {public} qui apprennent le {langue} (niveau {niveau}), prépare une activité de découverte de la règle suivante : {point}.\n\n1. Rédige un texte authentique en apparence (message, article de blog ou dialogue) de 150 à 200 mots sur le thème « {theme} », contenant au moins 8 occurrences variées du point de grammaire. Mets ces occurrences en gras.\n2. Propose 4 à 6 questions d'observation en français qui guident les élèves vers la règle, de la plus concrète à la plus abstraite (ex. : « Que remarques-tu à la fin des mots en gras ? »).\n3. Fournis un tableau-règle à compléter par les élèves, avec des cases vides.\n4. Ajoute 6 phrases d'application immédiate.\n5. Donne enfin, pour l'enseignant, le tableau-règle complété et le corrigé.\n\nNe donne jamais la règle avant l'étape 5."
+    },
+    {
+      "order": 3,
+      "category": "gram",
+      "title": "Chasse aux erreurs",
+      "description": "Des phrases à corriger, construites sur les erreurs typiques des francophones.",
+      "fields": [
+        {
+          "key": "point",
+          "label": "Point de grammaire ciblé",
+          "example": "l'ordre des mots dans la phrase"
+        },
+        {
+          "key": "n",
+          "label": "Nombre de phrases",
+          "example": "12"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui connaît bien les erreurs typiques des apprenants francophones.\n\nCrée un exercice de détection et de correction d'erreurs pour des {public} (niveau {niveau}) sur : {point}.\n\n- {n} phrases en {langue} sur le thème « {theme} ».\n- Environ un tiers des phrases sont correctes ; les autres contiennent UNE seule erreur liée au point travaillé, de préférence une erreur réellement commise par des francophones (influence du français).\n- Consigne élève : repérer si la phrase est correcte, sinon souligner l'erreur, la corriger et expliquer en quelques mots.\n\nPrésente :\n1. La fiche élève (phrases numérotées, colonnes « Correct ? / Correction / Pourquoi »).\n2. Le corrigé, avec pour chaque erreur l'explication et la comparaison avec le français quand elle est éclairante."
+    },
+    {
+      "order": 4,
+      "category": "gram",
+      "title": "Fiche mémo illustrée par des exemples",
+      "description": "Une synthèse d'une page : règle, exemples, contraste avec le français, pièges.",
+      "fields": [
+        {
+          "key": "point",
+          "label": "Point de grammaire",
+          "example": "le passé composé avec hebben et zijn"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui rédige des fiches de synthèse limpides pour des {public} (niveau {niveau}).\n\nRédige une fiche mémo d'une page maximum sur : {point}.\n\nStructure :\n1. La règle en 2 à 4 phrases simples, en français.\n2. Un tableau de formation (formes, terminaisons ou structure).\n3. 6 exemples en {langue} sur le thème « {theme} », avec traduction en français.\n4. « Attention, ce n'est pas comme en français » : 2 ou 3 différences clés.\n5. Les exceptions ou pièges les plus courants à ce niveau (pas plus de 4).\n6. Un mini-test de 5 questions avec les réponses à l'envers en bas de page.\n\nUtilise un langage accessible à ce public, sans jargon grammatical inutile."
+    },
+    {
+      "order": 5,
+      "category": "gram",
+      "title": "Activité communicative en binôme",
+      "description": "Une tâche à fossé d'information pour pratiquer un point de grammaire à l'oral.",
+      "fields": [
+        {
+          "key": "point",
+          "label": "Point de grammaire",
+          "example": "les questions au présent simple"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui conçoit des activités communicatives.\n\nCrée une activité en binôme à fossé d'information (information gap) pour des {public}, niveau {niveau}, qui oblige à utiliser : {point}.\n\n- Contexte réaliste lié au thème « {theme} ».\n- Une fiche Élève A et une fiche Élève B : chacun possède des informations que l'autre n'a pas et doit les obtenir en posant des questions.\n- 8 à 10 informations à échanger par élève.\n- Une boîte « Outils » sur chaque fiche avec les structures de phrase utiles.\n- Une consigne en français pour l'enseignant : déroulement, durée (environ 15 minutes), prolongement possible.\n- Le corrigé (fiche complète) à la fin."
+    },
+    {
+      "order": 6,
+      "category": "voc",
+      "title": "Liste de vocabulaire thématique",
+      "description": "Un lexique structuré avec traductions, exemples et collocations.",
+      "fields": [
+        {
+          "key": "n",
+          "label": "Nombre de mots",
+          "example": "25"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui prépare le lexique d'une unité pour des {public}, niveau {niveau}.\n\nÉtablis une liste de {n} mots et expressions essentiels sur le thème « {theme} ».\n\nPrésente un tableau avec les colonnes :\n- Mot ou expression en {langue} (avec l'article ou le genre pour les noms si la langue en a, et les formes irrégulières des verbes)\n- Nature (nom, verbe, adjectif, expression)\n- Traduction en français\n- Phrase d'exemple naturelle en {langue}, adaptée au niveau {niveau}\n- Collocation ou mot souvent associé\n\nClasse les mots par sous-thèmes. Choisis du vocabulaire réellement fréquent et utile pour communiquer, pas des mots rares. Signale par un astérisque les mots à connaître en priorité.",
+      "tip": "Pour le néerlandais ou l'allemand, l'article est demandé dans le tableau."
+    },
+    {
+      "order": 7,
+      "category": "voc",
+      "title": "Série d'exercices de mémorisation",
+      "description": "Cinq exercices variés pour fixer une liste de mots.",
+      "fields": [
+        {
+          "key": "mots",
+          "label": "Liste de mots (facultatif)",
+          "example": ""
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui conçoit des exercices de vocabulaire variés pour des {public}, niveau {niveau}.\n\nVocabulaire à travailler : {mots}\n(Si aucune liste n'est fournie, choisis 15 mots courants du thème « {theme} ».)\n\nCrée 5 exercices de difficulté croissante :\n1. Associer chaque mot à son image décrite ou à sa traduction.\n2. Trouver l'intrus dans des séries de 4 mots, en justifiant.\n3. Compléter des phrases avec le bon mot (banque de mots fournie, avec 2 mots en trop).\n4. Définitions simples en {langue} : retrouver le mot.\n5. Utiliser 5 mots au choix dans un court message personnel.\n\nConsignes en français. Ajoute le corrigé complet à la fin, séparé de la fiche élève."
+    },
+    {
+      "order": 8,
+      "category": "voc",
+      "title": "Histoire qui réemploie les mots cibles",
+      "description": "Un court récit qui fait rencontrer chaque mot en contexte, avec activités.",
+      "fields": [
+        {
+          "key": "mots",
+          "label": "Liste de mots à intégrer",
+          "example": ""
+        }
+      ],
+      "template": "Tu es un auteur de textes pédagogiques pour l'apprentissage du {langue}.\n\nÉcris une histoire courte (200 à 250 mots) pour des {public}, niveau {niveau}, sur le thème « {theme} ».\n\nElle doit intégrer naturellement tous ces mots : {mots}\n(Si la liste est vide, choisis 12 mots utiles du thème.)\n\n- Mets les mots cibles en gras.\n- Phrases simples, temps et structures adaptés au niveau {niveau}.\n- Une histoire avec un peu d'humour ou de suspense, et une fin qui fait réagir.\n\nEnsuite :\n1. 5 questions de compréhension.\n2. Un exercice où l'histoire est reprise avec les mots cibles remplacés par des blancs.\n3. Une question d'expression personnelle liée à l'histoire.\n4. Le corrigé."
+    },
+    {
+      "order": 9,
+      "category": "voc",
+      "title": "Cartes pour un jeu « Devine le mot »",
+      "description": "Des cartes à faire deviner sans prononcer les mots interdits.",
+      "fields": [
+        {
+          "key": "n",
+          "label": "Nombre de cartes",
+          "example": "20"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui anime des jeux de vocabulaire.\n\nCrée {n} cartes pour un jeu de type « Devine le mot » (Taboo) destiné à des {public}, niveau {niveau}, sur le thème « {theme} ».\n\nPour chaque carte :\n- Le mot à faire deviner en {langue}.\n- 3 mots interdits (les plus évidents pour le faire deviner).\n- Une aide pour les élèves plus faibles : une phrase-amorce en {langue} pour commencer la définition.\n\nPrésente les cartes dans un tableau facile à imprimer et à découper.\nAjoute en français les règles du jeu en 5 lignes et 6 expressions utiles en {langue} pour définir un mot (« C'est quelque chose qui… »)."
+    },
+    {
+      "order": 10,
+      "category": "voc",
+      "title": "Faux amis et pièges du thème",
+      "description": "Les mots qui trompent les francophones, avec exercices.",
+      "fields": [],
+      "template": "Tu es un professeur de {langue} spécialiste des interférences avec le français.\n\nPour des {public}, niveau {niveau}, relève 10 faux amis ou pièges lexicaux fréquents pour des francophones, en lien si possible avec le thème « {theme} » (sinon, les plus fréquents à ce niveau).\n\nPour chacun : le mot en {langue}, son vrai sens, le mot français trompeur, la bonne traduction, une phrase d'exemple.\n\nPuis :\n1. Un exercice de 10 phrases où l'élève choisit le bon mot.\n2. Une astuce mnémotechnique pour les 3 pièges les plus courants.\n3. Le corrigé.\n\nNe retiens que des faux amis réels et vérifiés."
+    },
+    {
+      "order": 11,
+      "category": "voc",
+      "title": "Collocations et expressions courantes",
+      "description": "Les combinaisons de mots naturelles que les élèves ne trouvent pas seuls.",
+      "fields": [],
+      "template": "Tu es un professeur de {langue} attentif à la langue naturelle.\n\nPour des {public} (niveau {niveau}), dresse une liste de 15 collocations et expressions idiomatiques fréquentes en lien avec le thème « {theme} » (ex. verbe + nom, adjectif + nom).\n\nPour chacune : l'expression, son sens en français, un exemple en contexte, et l'erreur typique d'un francophone (traduction mot à mot) s'il y en a une.\n\nAjoute :\n1. Un exercice d'association (début et fin de collocation).\n2. Un exercice de phrases à compléter.\n3. Un mini-dialogue réutilisant 6 expressions.\n4. Le corrigé.\n\nChoisis uniquement des expressions réellement employées par des locuteurs natifs aujourd'hui."
+    },
+    {
+      "order": 12,
+      "category": "co",
+      "title": "Dialogue à enregistrer pour l'audition",
+      "description": "Un script naturel à faire lire par un collègue ou par une voix de synthèse, avec questionnaire.",
+      "fields": [
+        {
+          "key": "duree",
+          "label": "Durée visée",
+          "example": "2 minutes"
+        },
+        {
+          "key": "lieu",
+          "label": "Situation",
+          "example": "au marché"
+        }
+      ],
+      "template": "Tu es un auteur de documents sonores pour l'enseignement du {langue}.\n\nÉcris le script d'un dialogue d'environ {duree} entre deux ou trois personnes, situation : {lieu}, thème « {theme} ». Public : {public}, niveau {niveau}.\n\nLe script doit sonner naturel à l'oral :\n- hésitations, reprises, interjections courantes, expressions de la langue parlée ;\n- rythme et structures adaptés au niveau {niveau} ;\n- prénoms et repères culturels d'un pays où l'on parle {langue}.\n\nIndique entre crochets les intentions de jeu (ton, pause, bruit de fond) pour l'enregistrement.\n\nAjoute ensuite :\n1. Une activité de pré-écoute (anticiper le contenu, vocabulaire clé).\n2. Une tâche de 1re écoute globale (qui, où, quoi ?).\n3. 8 questions de 2e écoute détaillée (vrai/faux justifié, QCM, informations à relever).\n4. Une tâche de post-écoute à l'oral.\n5. Le corrigé.",
+      "tip": "Faites lire le script par une voix de synthèse (ElevenLabs, par exemple) ou par deux collègues."
+    },
+    {
+      "order": 13,
+      "category": "co",
+      "title": "Questionnaire sur un document audio ou vidéo existant",
+      "description": "Collez la transcription d'une vidéo ou d'un podcast : l'IA construit l'exploitation complète.",
+      "fields": [
+        {
+          "key": "texte",
+          "label": "Transcription du document",
+          "example": ""
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui exploite des documents authentiques en classe.\n\nVoici la transcription d'un document audio ou vidéo :\n\"\"\"\n{texte}\n\"\"\"\n\nPour des {public}, niveau {niveau}, construis une fiche d'écoute en trois temps :\n1. Avant l'écoute : 2 activités pour activer le vocabulaire et formuler des hypothèses.\n2. Pendant l'écoute :\n   - 1re écoute : 3 questions globales.\n   - 2e écoute : 8 questions détaillées variées (QCM, vrai/faux à justifier, compléter un tableau, relever des chiffres ou des noms).\n   Indique pour chaque question le passage concerné (début, milieu, fin).\n3. Après l'écoute : une tâche de réaction personnelle à l'oral ou à l'écrit.\n\nSi le document est trop difficile pour le niveau {niveau}, signale les passages à couper ou à faire réécouter.\nTermine par le corrigé et une liste de 10 mots clés avec traduction.",
+      "tip": "Sur YouTube, la transcription s'affiche via « … › Afficher la transcription »."
+    },
+    {
+      "order": 14,
+      "category": "co",
+      "title": "Dictogloss",
+      "description": "Une dictée collaborative : les élèves reconstruisent le texte entendu.",
+      "fields": [
+        {
+          "key": "point",
+          "label": "Point de langue à fixer",
+          "example": "les connecteurs de temps"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui pratique le dictogloss.\n\nRédige un texte de 80 à 120 mots en {langue} pour des {public} (niveau {niveau}), sur le thème « {theme} », qui contient de nombreuses occurrences de : {point}.\n\nLe texte doit être lu deux fois à vitesse normale : phrases complètes mais pas trop longues, contenu facile à retenir.\n\nFournis ensuite :\n1. Les étapes de l'activité pour l'enseignant (écoute, prise de notes individuelle, reconstruction en groupe, comparaison).\n2. 8 mots clés à écrire au tableau avant la lecture.\n3. Une grille de comparaison pour les élèves (sens, grammaire, orthographe).\n4. 3 questions de réflexion sur le point de langue observé."
+    },
+    {
+      "order": 15,
+      "category": "co",
+      "title": "Série de messages du quotidien",
+      "description": "Annonces, messages vocaux, météo : des documents courts pour l'écoute sélective.",
+      "fields": [
+        {
+          "key": "n",
+          "label": "Nombre de messages",
+          "example": "6"
+        }
+      ],
+      "template": "Tu es un auteur de documents sonores pour l'enseignement du {langue}.\n\nRédige {n} courts documents oraux du quotidien (20 à 40 secondes chacun) pour des {public}, niveau {niveau}, en lien avec le thème « {theme} » quand c'est possible : message vocal, annonce en gare ou dans un magasin, bulletin météo, publicité radio, consigne d'un animateur…\n\nPour chaque document :\n- Le script à lire, avec le ton indiqué entre crochets.\n- Une tâche d'écoute sélective : relever 2 ou 3 informations précises (heure, prix, lieu, consigne).\n\nAjoute une grille de réponses élève sous forme de tableau et le corrigé.\nUtilise des noms de lieux, monnaies et usages réalistes d'un pays où l'on parle {langue}."
+    },
+    {
+      "order": 16,
+      "category": "co",
+      "title": "Fiche d'écoute en autonomie",
+      "description": "Un guide réutilisable pour que les élèves écoutent un podcast ou une série seuls.",
+      "fields": [
+        {
+          "key": "support",
+          "label": "Type de support",
+          "example": "un podcast pour apprenants"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui encourage l'écoute en autonomie.\n\nCrée une fiche réutilisable pour des {public}, niveau {niveau}, qui écoutent seuls {support}.\n\nLa fiche contient :\n1. 5 stratégies d'écoute expliquées simplement en français (anticiper, repérer les mots transparents, accepter de ne pas tout comprendre…).\n2. Un tableau à remplir à chaque écoute : titre, sujet général, 5 informations comprises, 5 mots nouveaux avec hypothèse de sens, note de difficulté.\n3. Trois questions de réflexion sur sa propre écoute.\n4. Une liste de 8 types de ressources gratuites adaptées à ce niveau, décrites par type (sans inventer de titres ni de liens)."
+    },
+    {
+      "order": 17,
+      "category": "ce",
+      "title": "Texte de lecture et questionnaire",
+      "description": "Un texte original au bon niveau, avec lecture globale, sélective et détaillée.",
+      "fields": [
+        {
+          "key": "genre",
+          "label": "Type de texte",
+          "example": "un article de magazine pour adolescents"
+        },
+        {
+          "key": "longueur",
+          "label": "Longueur",
+          "example": "250 mots"
+        }
+      ],
+      "template": "Tu es un auteur de manuels de {langue}.\n\nRédige {genre} d'environ {longueur} en {langue} pour des {public}, niveau {niveau}, sur le thème « {theme} ».\n\n- Contenu intéressant et crédible pour ce public, avec un ancrage culturel dans un pays où l'on parle {langue}.\n- Vocabulaire et structures du niveau {niveau} ; au maximum 5 mots plus difficiles, expliqués dans un petit glossaire.\n- Titre accrocheur et intertitres si c'est adapté au genre.\n\nPuis :\n1. Lecture globale : 2 questions (thème, intention de l'auteur).\n2. Lecture sélective : 5 informations à repérer.\n3. Lecture détaillée : 5 vrai/faux à justifier par une citation, 3 questions ouvertes, 1 question d'inférence.\n4. Vocabulaire : 5 mots à deviner grâce au contexte.\n5. Réaction personnelle : une question pour donner son avis.\n6. Le corrigé."
+    },
+    {
+      "order": 18,
+      "category": "ce",
+      "title": "Adapter un texte authentique au niveau",
+      "description": "Collez un article : l'IA le simplifie sans perdre les informations essentielles.",
+      "fields": [
+        {
+          "key": "texte",
+          "label": "Texte authentique à adapter",
+          "example": ""
+        }
+      ],
+      "template": "Tu es un professeur de {langue} expert en adaptation de documents.\n\nVoici un texte authentique :\n\"\"\"\n{texte}\n\"\"\"\n\nAdapte-le pour des {public}, niveau {niveau} :\n- Conserve toutes les informations essentielles et le ton du texte original.\n- Simplifie le vocabulaire et les structures jusqu'au niveau {niveau}, mais garde 5 à 8 mots authentiques utiles, en gras, expliqués dans un glossaire.\n- Raccourcis si nécessaire (indique la longueur finale).\n\nPrésente :\n1. Le texte adapté.\n2. Le glossaire (mot, traduction, exemple).\n3. La liste des principales modifications effectuées, pour l'enseignant.\n4. 6 questions de compréhension avec corrigé."
+    },
+    {
+      "order": 19,
+      "category": "ce",
+      "title": "Questions sur un texte fourni",
+      "description": "Un questionnaire complet et varié à partir de n'importe quel texte.",
+      "fields": [
+        {
+          "key": "texte",
+          "label": "Texte",
+          "example": ""
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui conçoit des évaluations de lecture.\n\nTexte :\n\"\"\"\n{texte}\n\"\"\"\n\nPour des {public}, niveau {niveau}, crée un questionnaire de compréhension :\n1. 4 QCM à 3 propositions (une seule correcte, distracteurs plausibles).\n2. 4 affirmations vrai/faux à justifier par une citation du texte.\n3. 3 questions ouvertes appelant une réponse courte.\n4. 2 questions d'inférence (ce que le texte suggère sans le dire).\n5. 1 question de réaction personnelle.\n\nIndique le nombre de points par question (total sur 20) et rédige les consignes dans la langue qui convient au niveau : en français jusqu'à A2, en {langue} à partir de B1.\nFournis un corrigé détaillé avec les réponses acceptables."
+    },
+    {
+      "order": 20,
+      "category": "ce",
+      "title": "Lecture différenciée à trois niveaux",
+      "description": "Le même contenu en trois versions, pour que toute la classe lise le même sujet.",
+      "fields": [
+        {
+          "key": "texte",
+          "label": "Texte de départ (facultatif)",
+          "example": ""
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui pratique la différenciation.\n\nTexte de départ : {texte}\n(Si aucun texte n'est fourni, rédige un texte informatif sur le thème « {theme} ».)\n\nPour des {public}, produis trois versions du même contenu :\n- Version 1 : un niveau sous {niveau}, phrases courtes, glossaire illustré par des descriptions.\n- Version 2 : niveau {niveau}.\n- Version 3 : un niveau au-dessus de {niveau}, plus riche et plus nuancée.\n\nLes trois versions transmettent les mêmes informations clés, pour permettre une mise en commun.\nAjoute 5 questions communes aux trois versions et 2 questions supplémentaires pour la version 3. Termine par le corrigé."
+    },
+    {
+      "order": 21,
+      "category": "ce",
+      "title": "Documents de la vie quotidienne",
+      "description": "Menus, annonces, courriels, horaires : des écrits courts et une tâche concrète.",
+      "fields": [
+        {
+          "key": "tache",
+          "label": "Tâche finale",
+          "example": "choisir un restaurant pour un groupe d'amis"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui travaille par tâches.\n\nCrée un dossier de 4 ou 5 documents courts de la vie quotidienne en {langue} (menu, petite annonce, courriel, horaire, publication sur un réseau social…) pour des {public}, niveau {niveau}, sur le thème « {theme} ».\n\nLes documents doivent paraître réalistes (prix, adresses et usages d'un pays où l'on parle {langue}) tout en étant fictifs.\n\nLa tâche des élèves : {tache}. Pour y parvenir, ils doivent croiser des informations de plusieurs documents.\n\nFournis :\n1. Les documents, mis en forme simplement.\n2. La consigne de la tâche en français.\n3. Un tableau d'aide pour relever les informations.\n4. La solution attendue et sa justification."
+    },
+    {
+      "order": 22,
+      "category": "eo",
+      "title": "Jeu de rôle avec cartes A et B",
+      "description": "Deux rôles, des informations secrètes et un objectif à atteindre ensemble.",
+      "fields": [
+        {
+          "key": "situation",
+          "label": "Situation",
+          "example": "réserver une table au restaurant par téléphone"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui conçoit des jeux de rôle.\n\nCrée un jeu de rôle pour des {public}, niveau {niveau}. Situation : {situation}.\n\n- Carte A et carte B : contexte, rôle, objectif, 3 ou 4 informations secrètes, une complication à introduire en cours de conversation.\n- Sur chaque carte, une boîte « Phrases utiles » en {langue} (8 à 10 expressions adaptées au niveau).\n- Consignes en français pour l'enseignant : préparation (5 minutes), déroulement, variante plus facile, variante plus difficile.\n- Un exemple de dialogue réussi, pour l'enseignant uniquement.\n- Une mini-grille d'observation (3 critères) pour l'évaluation par les pairs."
+    },
+    {
+      "order": 23,
+      "category": "eo",
+      "title": "Préparer une présentation orale",
+      "description": "Un canevas, des expressions utiles et une grille, pour un exposé structuré.",
+      "fields": [
+        {
+          "key": "duree",
+          "label": "Durée de la présentation",
+          "example": "2 minutes"
+        },
+        {
+          "key": "sujet",
+          "label": "Sujet",
+          "example": "présenter un plat typique de ma famille"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui accompagne les élèves dans leurs présentations orales.\n\nPour des {public}, niveau {niveau}, prépare le matériel d'une présentation de {duree} sur : {sujet}.\n\n1. Un canevas en 4 parties (introduction, deux ou trois parties, conclusion) avec des questions-guides en français.\n2. Une banque de 20 expressions en {langue} classées par fonction : introduire, structurer, donner un exemple, donner son avis, conclure, interagir avec le public.\n3. Un exemple de présentation modèle, au niveau {niveau}, à la durée demandée.\n4. 5 conseils pour parler sans lire ses notes.\n5. Une grille d'évaluation à 4 critères (contenu, organisation, langue, prononciation et aisance), avec des descripteurs simples."
+    },
+    {
+      "order": 24,
+      "category": "eo",
+      "title": "Débat structuré",
+      "description": "Une question qui divise, des arguments et les expressions pour débattre.",
+      "fields": [
+        {
+          "key": "question",
+          "label": "Question du débat (facultatif)",
+          "example": ""
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui organise des débats en classe.\n\nQuestion de débat : {question}\n(Si elle est vide, propose 3 questions de débat motivantes sur le thème « {theme} » et utilise la première.)\n\nPour des {public}, niveau {niveau}, prépare :\n1. 5 arguments POUR et 5 arguments CONTRE, rédigés simplement en {langue}, chacun avec un exemple.\n2. Une banque d'expressions en {langue} pour : donner son avis, être d'accord, ne pas être d'accord, interrompre poliment, nuancer, conclure.\n3. Le déroulement en français : préparation en groupes, prises de parole, rôles (modérateur, chronométreur, observateur), durée totale de 30 minutes.\n4. Une fiche d'observation pour les élèves qui écoutent."
+    },
+    {
+      "order": 25,
+      "category": "eo",
+      "title": "Questions de conversation graduées",
+      "description": "Des questions pour un « speed-dating » linguistique ou un échauffement oral.",
+      "fields": [
+        {
+          "key": "n",
+          "label": "Nombre de questions",
+          "example": "24"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui veut faire parler toute la classe.\n\nRédige {n} questions de conversation en {langue} sur le thème « {theme} » pour des {public}, niveau {niveau}.\n\n- Trois séries de difficulté croissante : questions fermées simples, questions ouvertes sur ses habitudes, questions qui demandent de justifier ou d'imaginer.\n- Questions personnelles mais non intrusives, adaptées à ce public.\n- Pour chaque série, 2 relances pour prolonger la conversation (« Pourquoi ? », « Et toi ? »…) en {langue}.\n\nAjoute en français une proposition de format « speed-dating » en 3 lignes et une version imprimable en cartes."
+    },
+    {
+      "order": 26,
+      "category": "eo",
+      "title": "L'IA comme partenaire de conversation",
+      "description": "Un prompt à utiliser vous-même ou par des élèves autorisés, pour s'entraîner à l'oral ou à l'écrit avec l'IA.",
+      "fields": [
+        {
+          "key": "role",
+          "label": "Rôle joué par l'IA",
+          "example": "un serveur dans un café"
+        }
+      ],
+      "template": "Joue le rôle de {role} dans une conversation en {langue} avec un apprenant de niveau {niveau} du CECRL ({public}). Thème : « {theme} ».\n\nRègles :\n- Parle uniquement en {langue}, avec des phrases courtes et le vocabulaire du niveau {niveau}.\n- Une seule question ou réplique à la fois, puis attends ma réponse.\n- Si je fais une erreur, reformule correctement ma phrase dans ta réponse, sans faire de leçon.\n- Si je ne comprends pas, reformule plus simplement.\n- Après 10 échanges, ou quand j'écris « STOP », sors de ton rôle et donne-moi en français : 3 points forts, 3 erreurs à corriger avec la forme correcte, et 5 mots ou expressions utiles pour la prochaine fois.\n\nCommence la conversation.",
+      "tip": "Vérifiez les conditions d'âge de l'outil avant de faire utiliser ce prompt par vos élèves."
+    },
+    {
+      "order": 27,
+      "category": "ee",
+      "title": "Tâche d'écriture avec modèle et checklist",
+      "description": "Une consigne authentique, un texte modèle et une liste de vérification.",
+      "fields": [
+        {
+          "key": "genre",
+          "label": "Type d'écrit",
+          "example": "un courriel à une famille d'accueil"
+        },
+        {
+          "key": "longueur",
+          "label": "Longueur attendue",
+          "example": "120 mots"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui conçoit des tâches d'écriture.\n\nPour des {public}, niveau {niveau}, prépare une tâche : {genre} d'environ {longueur}, sur le thème « {theme} ».\n\n1. Une consigne en français, avec une situation réaliste, un destinataire et un but clairs.\n2. Un texte modèle en {langue} au niveau {niveau}, annoté : structure, formules d'ouverture et de clôture, connecteurs, temps verbaux.\n3. Une banque de 15 expressions utiles classées par fonction.\n4. Une checklist « Avant de rendre mon texte » de 8 points, que l'élève coche.\n5. Une grille d'évaluation sur 20 à 4 critères."
+    },
+    {
+      "order": 28,
+      "category": "ee",
+      "title": "Feedback sur une production d'élève",
+      "description": "Un retour formatif clair qui fait progresser sans tout réécrire.",
+      "fields": [
+        {
+          "key": "texte",
+          "label": "Texte de l'élève (anonymisé)",
+          "example": ""
+        },
+        {
+          "key": "criteres",
+          "label": "Critères prioritaires",
+          "example": "respect de la consigne, temps du passé, connecteurs"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} bienveillant et exigeant. Voici la production écrite anonymisée d'un élève ({public}, niveau visé {niveau}) :\n\"\"\"\n{texte}\n\"\"\"\n\nDonne un feedback formatif centré sur ces critères : {criteres}.\n\nPrésente :\n1. 2 points forts précis, avec citation du texte.\n2. Les 3 axes de progrès prioritaires, chacun avec un exemple tiré du texte, la forme correcte et une explication simple en français.\n3. Les autres erreurs, regroupées par type (grammaire, vocabulaire, orthographe), sans les corriger : indique seulement la ligne et le type d'erreur, pour que l'élève se corrige lui-même.\n4. Un défi pour la réécriture.\n5. Pour l'enseignant uniquement : une estimation du niveau CECRL atteint, justifiée en 2 phrases.\n\nTon encourageant, adressé directement à l'élève (tutoiement) pour les parties 1 à 4.",
+      "tip": "Retirez le nom de l'élève et toute information personnelle avant de coller le texte."
+    },
+    {
+      "order": 29,
+      "category": "ee",
+      "title": "Écriture guidée pas à pas",
+      "description": "Des étayages progressifs pour les élèves qui bloquent devant la page blanche.",
+      "fields": [
+        {
+          "key": "genre",
+          "label": "Type d'écrit",
+          "example": "un récit de vacances"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui aide les élèves en difficulté à écrire.\n\nPour des {public}, niveau {niveau}, crée un parcours d'écriture guidé pour {genre}, thème « {theme} ».\n\n1. Remue-méninges : une carte mentale à compléter (questions qui ? quoi ? où ? quand ? pourquoi ?).\n2. Banque de mots et d'expressions en {langue}.\n3. Plan en 3 ou 4 étapes avec, pour chacune, 2 débuts de phrase à compléter.\n4. Une liste de connecteurs classés (chronologie, cause, opposition, conclusion).\n5. Une version « défi » sans débuts de phrase, pour les élèves plus avancés.\n6. Un exemple de texte final réalisé avec ces outils."
+    },
+    {
+      "order": 30,
+      "category": "ee",
+      "title": "Atelier de réécriture",
+      "description": "Un texte maladroit à améliorer ensemble : connecteurs, précision, variété.",
+      "fields": [],
+      "template": "Tu es un professeur de {langue} qui enseigne la révision de texte.\n\nPour des {public}, niveau {niveau}, rédige en {langue} un texte de 100 à 150 mots sur le thème « {theme} », volontairement maladroit mais compréhensible : répétitions, phrases trop courtes, absence de connecteurs, vocabulaire pauvre, quelques erreurs typiques de francophones.\n\nPuis crée un atelier de réécriture en 4 étapes, avec une consigne en français pour chacune :\n1. Corriger les erreurs (indiquées par un numéro).\n2. Remplacer les répétitions (avec une banque de synonymes).\n3. Relier les phrases avec des connecteurs (liste fournie).\n4. Enrichir avec des adjectifs et des détails.\n\nTermine par une version améliorée possible du texte, pour l'enseignant."
+    },
+    {
+      "order": 31,
+      "category": "ev",
+      "title": "Grille d'évaluation critériée",
+      "description": "Des critères et des descripteurs clairs pour une tâche donnée.",
+      "fields": [
+        {
+          "key": "tache",
+          "label": "Tâche évaluée",
+          "example": "une présentation orale de 2 minutes sur ses habitudes alimentaires"
+        }
+      ],
+      "template": "Tu es un expert en évaluation des compétences en langues, en lien avec le CECRL.\n\nCrée une grille d'évaluation critériée pour la tâche suivante : {tache}. Public : {public}, langue : {langue}, niveau visé : {niveau}.\n\n- 4 ou 5 critères pertinents pour cette compétence (par exemple : réalisation de la tâche, cohérence, étendue du vocabulaire, correction grammaticale, prononciation ou orthographe).\n- 4 niveaux de maîtrise par critère, avec des descripteurs observables, rédigés en français et formulés positivement.\n- Une pondération sur 20.\n- Une version simplifiée en « Je peux… » pour l'auto-évaluation des élèves.\n\nPrésente le tout sous forme de tableau."
+    },
+    {
+      "order": 32,
+      "category": "ev",
+      "title": "Test de fin d'unité",
+      "description": "Une évaluation équilibrée sur le lexique, la grammaire et une compétence.",
+      "fields": [
+        {
+          "key": "contenu",
+          "label": "Contenus de l'unité",
+          "example": "vocabulaire de la nourriture, quantités, présent simple"
+        },
+        {
+          "key": "duree",
+          "label": "Durée",
+          "example": "50 minutes"
+        }
+      ],
+      "template": "Tu es un professeur de {langue} qui rédige des évaluations fiables.\n\nCrée un test de fin d'unité de {duree} pour des {public}, niveau {niveau}, thème « {theme} ».\nContenus évalués : {contenu}.\n\nStructure :\n1. Compréhension à la lecture : un court texte et 5 questions.\n2. Vocabulaire : 2 exercices variés.\n3. Grammaire : 2 exercices, du plus guidé au plus libre.\n4. Expression écrite : une tâche courte et authentique.\n\nPour chaque partie : consigne claire, points, temps conseillé (total sur 50 points).\nVérifie qu'aucune question n'est ambiguë et qu'une seule réponse est possible pour les questions fermées.\nFournis le corrigé et des critères de correction pour l'expression écrite."
+    },
+    {
+      "order": 33,
+      "category": "ev",
+      "title": "Différencier une activité existante",
+      "description": "Une version soutien, une version standard et une version défi.",
+      "fields": [
+        {
+          "key": "activite",
+          "label": "Activité à différencier (collez-la)",
+          "example": ""
+        }
+      ],
+      "template": "Tu es un professeur de {langue} spécialiste de la différenciation pédagogique.\n\nVoici une activité prévue pour des {public}, niveau {niveau} :\n\"\"\"\n{activite}\n\"\"\"\n\nCrée trois versions qui visent le même objectif d'apprentissage :\n1. Soutien : étayages (banque de mots, exemples, choix multiples, consignes découpées), pour les élèves en difficulté ou à besoins spécifiques (dyslexie : phrases courtes, mise en page aérée).\n2. Standard : l'activité telle quelle, avec des consignes clarifiées si besoin.\n3. Défi : plus de production libre, de nuance ou de complexité.\n\nPour chaque version, indique en une phrase ce qui a été modifié et pourquoi.\nAjoute une proposition de mise en commun qui réunit toute la classe."
+    },
+    {
+      "order": 34,
+      "category": "ev",
+      "title": "Auto-évaluation « Je peux… »",
+      "description": "Des descripteurs à la portée des élèves pour faire le point en fin d'unité.",
+      "fields": [],
+      "template": "Tu es un expert du CECRL et de l'évaluation formative.\n\nPour des {public} qui apprennent le {langue}, niveau {niveau}, unité sur le thème « {theme} », rédige une fiche d'auto-évaluation :\n\n- 12 descripteurs « Je peux… » en français, répartis entre compréhension à l'audition, lecture, expression orale, interaction et expression écrite, concrets et liés au thème (ex. « Je peux commander un repas simple au restaurant »).\n- Pour chacun, une échelle à 3 niveaux (pas encore / avec de l'aide / seul·e) et un exemple de preuve que l'élève peut citer.\n- En bas : 3 questions de réflexion (ce que j'ai le mieux réussi, ce qui reste difficile, ce que je vais faire pour progresser).\n\nLes descripteurs doivent rester fidèles au niveau {niveau} du CECRL."
+    },
+    {
+      "order": 35,
+      "category": "ev",
+      "title": "Planifier une séquence complète",
+      "description": "Une unité de plusieurs leçons orientée vers une tâche finale.",
+      "fields": [
+        {
+          "key": "n",
+          "label": "Nombre de leçons",
+          "example": "6"
+        },
+        {
+          "key": "tache",
+          "label": "Tâche finale",
+          "example": "créer le menu d'un restaurant et jouer la commande"
+        }
+      ],
+      "template": "Tu es un conseiller pédagogique en langues modernes qui conçoit des séquences selon l'approche actionnelle.\n\nPlanifie une séquence de {n} leçons de 50 minutes pour des {public} qui apprennent le {langue}, niveau {niveau}, thème « {theme} ». Tâche finale : {tache}.\n\nPrésente :\n1. Les objectifs de la séquence (compétences, lexique, grammaire, culture).\n2. Un tableau leçon par leçon : objectif, activités (avec durée), compétences travaillées, supports, évaluation formative.\n3. La tâche finale détaillée : consigne élève et critères d'évaluation.\n4. Les points de différenciation prévus.\n\nVeille à une progression logique : découverte, structuration, entraînement, production."
+    }
+  ],
+  "followUps": [
+    "Rends l'exercice plus difficile en gardant le même objectif.",
+    "Simplifie les consignes et le vocabulaire d'un niveau.",
+    "Vérifie chaque réponse du corrigé et signale toute ambiguïté.",
+    "Présente le tout sous forme de tableau à copier dans Word.",
+    "Ajoute 5 items supplémentaires pour les élèves rapides.",
+    "Rédige les consignes en {langue} plutôt qu'en français.",
+    "Propose une version adaptée aux élèves dyslexiques.",
+    "Transforme cet exercice en quiz à choix multiples."
+  ]
+}

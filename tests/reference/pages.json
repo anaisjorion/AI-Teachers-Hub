@@ -1,0 +1,304 @@
+[
+  {
+    "slug": "accueil",
+    "route": "/",
+    "originalPath": "accueil",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/accueil",
+    "title": "LANGUAGE TEACHERS AI HUB",
+    "empty": false,
+    "blocks": [
+      "LANGUAGE TEACHERS AI HUB",
+      "Bienvenue sur le Hub IA des professeurs de langues!",
+      "Bienvenue dans notre espace collaboratif dédié à l'intelligence artificielle et à l'enseignement des langues vivantes.",
+      "Que vous enseigniez l'anglais, le néerlandais, l'allemand ou l'espagnol, ce hub est conçu pour vous aider à découvrir des outils d'IA utiles, gagner du temps dans la préparation de vos cours, créer des activités d'apprentissage captivantes et repenser vos pratiques d'évaluation.",
+      "Notre objectif n'est pas de remplacer les enseignants par l'IA, mais de leur donner les moyens d'agir grâce à une utilisation responsable et créative de la technologie.",
+      "Explorez. Expérimentez. Partagez. Progressez.",
+      "Mettons l'IA au service de l'enseignement des langues!"
+    ]
+  },
+  {
+    "slug": "ai-essentials",
+    "route": "/ai-essentials",
+    "originalPath": "ai-essentials",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-essentials",
+    "title": "AI ESSENTIALS",
+    "empty": false,
+    "blocks": [
+      "AI ESSENTIALS",
+      "Comprendre l'IA pour mieux l'utiliser en classe",
+      "Les connaissances essentielles pour intégrer l'intelligence artificielle dans nos pratiques pédagogiques.",
+      "Bienvenue dans AI Essentials !",
+      "Découvrez les principes fondamentaux de l'IA, apprenez à formuler de bonnes consignes et développez un regard critique sur les outils que vous utilisez.",
+      "1 Comprendre l'IA",
+      "Les bases",
+      "2 IA générative",
+      "Les possibilités",
+      "3 Lexique",
+      "Les mots essentiels",
+      "4 Les prompts",
+      "Mieux communiquer avec l'IA",
+      "5 Limites et risques",
+      "Garder un regard critique",
+      "6 Utilisation responsable",
+      "Protéger et respecter",
+      "7 IA et enseignement",
+      "Enjeux pédagogiques"
+    ]
+  },
+  {
+    "slug": "ai-essentials__apprendre-a-rediger-de-bons-prompts",
+    "route": "/ai-essentials/apprendre-a-rediger-de-bons-prompts",
+    "originalPath": "ai-essentials/apprendre-à-rédiger-de-bons-prompts",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/apprendre-à-rédiger-de-bons-prompts",
+    "title": "Apprendre à rédiger de bons prompts",
+    "empty": true,
+    "blocks": [
+      "Apprendre à rédiger de bons prompts"
+    ]
+  },
+  {
+    "slug": "ai-essentials__comprendre-lintelligence-artificielle",
+    "route": "/ai-essentials/comprendre-lintelligence-artificielle",
+    "originalPath": "ai-essentials/comprendre-lintelligence-artificielle",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/comprendre-lintelligence-artificielle",
+    "title": "01 – Comprendre l'intelligence artificielle",
+    "empty": false,
+    "blocks": [
+      "01 – Comprendre l'intelligence artificielle",
+      "Qu'est-ce que l'intelligence artificielle ?",
+      "L'intelligence artificielle (IA) désigne un ensemble de technologies qui permettent à des machines ou à des programmes informatiques d'effectuer des tâches qui nécessitent habituellement certaines capacités humaines : reconnaître des images, comprendre ou produire du langage, identifier des régularités, faire des prédictions ou aider à prendre des décisions.",
+      "L'IA ne fonctionne cependant pas comme un être humain. Elle ne possède pas nécessairement de conscience, d'intentions ou de compréhension du monde comparable à la nôtre. Ses réponses sont produites à partir de modèles informatiques, de données et de calculs.",
+      "Comment fonctionne-t-elle ?",
+      "De nombreux systèmes d'IA utilisent le machine learning, ou apprentissage automatique. Ils sont entraînés à partir de grandes quantités de données afin d'identifier des régularités et de réaliser certaines tâches.",
+      "Par exemple :",
+      "un système de reconnaissance vocale apprend à identifier les sons de la parole ;",
+      "un outil de traduction automatique apprend à établir des correspondances entre différentes langues ;",
+      "un assistant conversationnel apprend des régularités dans le langage afin de générer des réponses.",
+      "Trois notions à distinguer",
+      "Intelligence artificielle : domaine général qui regroupe les technologies permettant à des systèmes informatiques d'effectuer des tâches associées à certaines capacités humaines.",
+      "Machine learning : Méthodes permettant à un système d'apprendre des régularités à partir de données.",
+      "IA générative : Famille de systèmes capables de produire de nouveaux contenus : textes, images, sons, vidéos, etc.",
+      "Exemple dans l'enseignement des langues",
+      "Un enseignant peut utiliser un outil de traduction automatique pour comparer plusieurs traductions d'une phrase allemande. Il peut ensuite demander aux élèves d'analyser les différences, de repérer les erreurs et de justifier la traduction la plus pertinente.",
+      "L'outil ne remplace donc pas l'apprentissage : il devient un support pour développer la réflexion linguistique.",
+      "À retenir",
+      "L'IA est une technologie conçue par des humains, entraînée à partir de données et utilisée pour réaliser des tâches spécifiques. Ses résultats doivent toujours être interprétés et évalués."
+    ]
+  },
+  {
+    "slug": "ai-essentials__decouvrir-lia-generative",
+    "route": "/ai-essentials/decouvrir-lia-generative",
+    "originalPath": "ai-essentials/découvrir-lia-générative",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/découvrir-lia-générative",
+    "title": "Découvrir l'IA générative",
+    "empty": false,
+    "blocks": [
+      "Découvrir l'IA générative",
+      "L'IA générative : bien plus que des chatbots",
+      "L'IA générative désigne des technologies capables de produire de nouveaux contenus à partir d'instructions données par un utilisateur. Ces instructions sont généralement appelées prompts.",
+      "Les outils génératifs peuvent produire différents types de contenus."
+    ]
+  },
+  {
+    "slug": "ai-essentials__le-vocabulaire-essentiel-de-lia",
+    "route": "/ai-essentials/le-vocabulaire-essentiel-de-lia",
+    "originalPath": "ai-essentials/le-vocabulaire-essentiel-de-lia",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/le-vocabulaire-essentiel-de-lia",
+    "title": "Le vocabulaire essentiel de l'IA",
+    "empty": true,
+    "blocks": [
+      "Le vocabulaire essentiel de l'IA"
+    ]
+  },
+  {
+    "slug": "ai-essentials__les-limites-et-les-risques-de-lia",
+    "route": "/ai-essentials/les-limites-et-les-risques-de-lia",
+    "originalPath": "ai-essentials/les-limites-et-les-risques-de-lia",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/les-limites-et-les-risques-de-lia",
+    "title": "Les limites et les risques de l'IA",
+    "empty": true,
+    "blocks": [
+      "Les limites et les risques de l'IA"
+    ]
+  },
+  {
+    "slug": "ai-essentials__lia-dans-lenseignement",
+    "route": "/ai-essentials/lia-dans-lenseignement",
+    "originalPath": "ai-essentials/lia-dans-lenseignement",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/lia-dans-lenseignement",
+    "title": "L'IA dans l'enseignement",
+    "empty": true,
+    "blocks": [
+      "L'IA dans l'enseignement"
+    ]
+  },
+  {
+    "slug": "ai-essentials__utiliser-lia-de-maniere-responsable",
+    "route": "/ai-essentials/utiliser-lia-de-maniere-responsable",
+    "originalPath": "ai-essentials/utiliser-lia-de-manière-responsable",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/utiliser-lia-de-manière-responsable",
+    "title": "Utiliser l'IA de manière responsable",
+    "empty": true,
+    "blocks": [
+      "Utiliser l'IA de manière responsable"
+    ]
+  },
+  {
+    "slug": "ai-ethics-safety",
+    "route": "/ai-ethics-safety",
+    "originalPath": "ai-ethics-safety",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-ethics-safety",
+    "title": "AI ETHICS & SAFETY",
+    "empty": true,
+    "blocks": [
+      "AI ETHICS & SAFETY"
+    ]
+  },
+  {
+    "slug": "ai-tools",
+    "route": "/ai-tools",
+    "originalPath": "ai-tools",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-tools",
+    "title": "AI TOOLS",
+    "empty": false,
+    "blocks": [
+      "AI TOOLS"
+    ]
+  },
+  {
+    "slug": "ai-tools__quel-outil-choisir",
+    "route": "/ai-tools/quel-outil-choisir",
+    "originalPath": "ai-tools/quel-outil-choisir",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/ai-tools/quel-outil-choisir",
+    "title": "Quel outil choisir?",
+    "empty": false,
+    "blocks": [
+      "Quel outil choisir?"
+    ]
+  },
+  {
+    "slug": "assessment-ai",
+    "route": "/assessment-ai",
+    "originalPath": "assessment-ai",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/assessment-ai",
+    "title": "ASSESSMENT & AI",
+    "empty": true,
+    "blocks": [
+      "ASSESSMENT & AI"
+    ]
+  },
+  {
+    "slug": "language-corners",
+    "route": "/language-corners",
+    "originalPath": "language-corners",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/language-corners",
+    "title": "LANGUAGE CORNERS",
+    "empty": true,
+    "blocks": [
+      "LANGUAGE CORNERS"
+    ]
+  },
+  {
+    "slug": "language-corners__deutsch",
+    "route": "/language-corners/deutsch",
+    "originalPath": "language-corners/deutsch",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/language-corners/deutsch",
+    "title": "Deutsch",
+    "empty": true,
+    "blocks": [
+      "Deutsch"
+    ]
+  },
+  {
+    "slug": "language-corners__english",
+    "route": "/language-corners/english",
+    "originalPath": "language-corners/english",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/language-corners/english",
+    "title": "English",
+    "empty": true,
+    "blocks": [
+      "English"
+    ]
+  },
+  {
+    "slug": "language-corners__espanol",
+    "route": "/language-corners/espanol",
+    "originalPath": "language-corners/español",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/language-corners/español",
+    "title": "Español",
+    "empty": true,
+    "blocks": [
+      "Español"
+    ]
+  },
+  {
+    "slug": "language-corners__nederlands",
+    "route": "/language-corners/nederlands",
+    "originalPath": "language-corners/nederlands",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/language-corners/nederlands",
+    "title": "Nederlands",
+    "empty": true,
+    "blocks": [
+      "Nederlands"
+    ]
+  },
+  {
+    "slug": "prompt-library",
+    "route": "/prompt-library",
+    "originalPath": "prompt-library",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/prompt-library",
+    "title": "PROMPT LIBRARY",
+    "empty": false,
+    "blocks": [
+      "PROMPT LIBRARY"
+    ]
+  },
+  {
+    "slug": "prompt-library__audition",
+    "route": "/prompt-library/audition",
+    "originalPath": "prompt-library/audition",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/prompt-library/audition",
+    "title": "Audition",
+    "empty": false,
+    "blocks": [
+      "Audition"
+    ]
+  },
+  {
+    "slug": "share-connect",
+    "route": "/share-connect",
+    "originalPath": "share-connect",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/share-connect",
+    "title": "SHARE & CONNECT",
+    "empty": false,
+    "blocks": [
+      "SHARE & CONNECT",
+      "Partager. Découvrir. Adapter. Collaborer.",
+      "Bienvenue dans la banque de ressources pédagogiques IA!",
+      "Cet espace collaboratif permet aux enseignants de langues de partager des supports de cours créés à l'aide de l'intelligence artificielle.",
+      "Découvrez des ressources prêtes à l'emploi, explorez de nouvelles idées pédagogiques et adaptez les supports aux besoins de vos élèves.",
+      "Que trouverez-vous ici?",
+      "Des fiches d'exercices et des activités de classe",
+      "Des plans de cours et des séquences pédagogiques",
+      "Des exercices de grammaire et de vocabulaire",
+      "Des activités de compréhension à la lecture et à l'audition",
+      "Des tâches d'expression orale et des idées de projets",
+      "Des tests et des supports d'évaluation",
+      "Des présentations et des ressources interactives générées par l'IA",
+      "Vous avez créé une ressource qui mérite d'être partagée?",
+      "Contribuez à enrichir notre collection et aidez d'autres enseignants de langues à tirer le meilleur parti de l'IA dans l'enseignement!",
+      "Click here to share a file"
+    ]
+  },
+  {
+    "slug": "teaching-languages-with-ai",
+    "route": "/teaching-languages-with-ai",
+    "originalPath": "teaching-languages-with-ai",
+    "originalUrl": "https://sites.google.com/saintstanislas.be/aihub/teaching-languages-with-ai",
+    "title": "TEACHING LANGUAGES WITH AI",
+    "empty": true,
+    "blocks": [
+      "TEACHING LANGUAGES WITH AI"
+    ]
+  }
+]

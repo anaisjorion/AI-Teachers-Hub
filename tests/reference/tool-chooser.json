@@ -1,0 +1,1121 @@
+{
+  "source": "embeds/ai-tools__quel-outil-choisir__6aea34d3c0080b6_22.html",
+  "route": "/ai-tools/quel-outil-choisir",
+  "staticBlocks": [
+    "Quel outil d'IA pour ma classe de langues ?",
+    "Répondez à neuf questions courtes. L'assistant vous propose les outils les plus adaptés, explique pourquoi et vous donne une idée pour démarrer.",
+    "Voir tout le catalogue d'outils",
+    "Tarifs, limites d'âge et fonctions changent souvent : vérifiez-les sur le site de chaque outil avant de le recommander à vos collègues ou à vos élèves."
+  ],
+  "tools": [
+    {
+      "n": "ChatGPT",
+      "by": "OpenAI",
+      "url": "https://chatgpt.com",
+      "cat": "Assistant généraliste",
+      "d": "Génère textes, dialogues, exercices et corrections dans toutes les langues ; le mode vocal permet de converser à l'oral.",
+      "needs": [
+        "creer",
+        "adapter",
+        "planif",
+        "ecrit",
+        "oral"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "eo",
+        "io",
+        "lex",
+        "cult"
+      ],
+      "who": "both",
+      "minAge": 13,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "« Rédige un dialogue de 12 répliques niveau A2 au restaurant, puis 5 questions de compréhension et le corrigé. »",
+      "watch": "Moins de 18 ans : accord parental requis ; vérifiez la politique de votre établissement."
+    },
+    {
+      "n": "Claude",
+      "by": "Anthropic",
+      "url": "https://claude.ai",
+      "cat": "Assistant généraliste",
+      "d": "Très à l'aise pour rédiger, adapter des textes au niveau CECRL, construire des séquences et des grilles d'évaluation.",
+      "needs": [
+        "planif",
+        "creer",
+        "adapter",
+        "ecrit"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "lex",
+        "cult"
+      ],
+      "who": "prof",
+      "minAge": 18,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "« Construis une séquence de 6 leçons B1 sur le thème de l'environnement, avec tâche finale et grille critériée. »",
+      "watch": "Réservé aux adultes : à utiliser pour votre préparation, pas par les élèves."
+    },
+    {
+      "n": "Le Chat",
+      "by": "Mistral AI",
+      "url": "https://chat.mistral.ai",
+      "cat": "Assistant généraliste",
+      "d": "Assistant d'une entreprise française, pratique pour préparer cours, textes et exercices.",
+      "needs": [
+        "creer",
+        "planif",
+        "adapter",
+        "ecrit"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "lex"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": "ue",
+      "acct": true,
+      "go": "« Simplifie ce texte au niveau A2 en gardant les informations clés, puis propose 8 mots de vocabulaire à pré-enseigner. »",
+      "watch": "Usage élève : vérifiez les conditions d'âge en vigueur."
+    },
+    {
+      "n": "Microsoft Copilot",
+      "by": "Microsoft",
+      "url": "https://copilot.microsoft.com",
+      "cat": "Assistant intégré",
+      "d": "Avec votre compte scolaire Microsoft 365, rédigez et adaptez des supports directement dans Word, PowerPoint et Teams.",
+      "needs": [
+        "creer",
+        "adapter",
+        "planif"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "lex"
+      ],
+      "who": "prof",
+      "minAge": 13,
+      "price": "gratuit",
+      "level": 1,
+      "langs": "all",
+      "eco": "ms",
+      "data": "ecole",
+      "acct": true,
+      "go": "Dans Word : « Transforme ce document en fiche d'exercices avec un texte à trous et un vrai/faux. »",
+      "watch": "Fonctions disponibles selon la licence de l'établissement ; accès élèves décidé par l'administrateur."
+    },
+    {
+      "n": "Gemini",
+      "by": "Google",
+      "url": "https://gemini.google.com",
+      "cat": "Assistant intégré",
+      "d": "Avec Google Workspace for Education, génère et adapte des contenus dans Docs, Slides et Classroom.",
+      "needs": [
+        "creer",
+        "adapter",
+        "planif",
+        "oral"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "eo",
+        "lex"
+      ],
+      "who": "both",
+      "minAge": 13,
+      "price": "gratuit",
+      "level": 1,
+      "langs": "all",
+      "eco": "google",
+      "data": "ecole",
+      "acct": true,
+      "go": "Dans Classroom : générez un quiz de compréhension à partir d'une vidéo YouTube en langue cible.",
+      "watch": "Accès élèves selon les réglages de l'administrateur de l'établissement."
+    },
+    {
+      "n": "NotebookLM",
+      "by": "Google",
+      "url": "https://notebooklm.google.com",
+      "cat": "Analyse de documents",
+      "d": "Travaille uniquement à partir de vos sources (textes, PDF, vidéos) et peut en tirer un podcast audio dans la langue choisie.",
+      "needs": [
+        "adapter",
+        "media",
+        "creer"
+      ],
+      "sk": [
+        "co",
+        "ce",
+        "lex",
+        "cult"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "gratuit",
+      "level": 2,
+      "langs": "all",
+      "eco": "google",
+      "data": null,
+      "acct": true,
+      "go": "Importez trois articles sur un thème et générez un résumé audio en langue cible comme support de compréhension à l'audition.",
+      "watch": "Vérifiez l'audio généré avant diffusion (registre, erreurs de prononciation)."
+    },
+    {
+      "n": "MagicSchool",
+      "by": "MagicSchool AI",
+      "url": "https://www.magicschool.ai",
+      "cat": "Boîte à outils enseignant",
+      "d": "Des dizaines de générateurs prêts à l'emploi : exercices, grilles, rétroactions, textes nivelés, plans de cours.",
+      "needs": [
+        "creer",
+        "planif",
+        "ecrit",
+        "adapter"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "lex"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Outil « Text Dependent Questions » : collez un texte en néerlandais et demandez des questions en néerlandais.",
+      "watch": "Interface en anglais ; précisez la langue de sortie dans chaque demande."
+    },
+    {
+      "n": "Twee",
+      "by": "Twee",
+      "url": "https://twee.com",
+      "cat": "Pensé pour les langues",
+      "d": "Conçu pour les professeurs de langues : exercices à partir d'une vidéo YouTube, dialogues, textes et vocabulaire par niveau CECRL.",
+      "needs": [
+        "creer",
+        "adapter"
+      ],
+      "sk": [
+        "co",
+        "ce",
+        "lex",
+        "ee",
+        "cult"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Collez le lien d'une vidéo YouTube et générez questions ouvertes, vrai/faux et vocabulaire clé en un clic.",
+      "watch": "Pensé d'abord pour l'anglais : contrôlez la qualité dans les autres langues."
+    },
+    {
+      "n": "Diffit",
+      "by": "Diffit",
+      "url": "https://web.diffit.me",
+      "cat": "Différenciation",
+      "d": "Réécrit un texte ou un sujet à plusieurs niveaux de lecture, avec vocabulaire et questions associées.",
+      "needs": [
+        "adapter",
+        "creer"
+      ],
+      "sk": [
+        "ce",
+        "lex"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": "google",
+      "data": null,
+      "acct": true,
+      "go": "Collez un article authentique et produisez deux versions (A2 et B1) pour une lecture différenciée.",
+      "watch": "Les « niveaux » suivent les grades américains : vérifiez la correspondance avec le CECRL."
+    },
+    {
+      "n": "Brisk Teaching",
+      "by": "Brisk",
+      "url": "https://www.briskteaching.com",
+      "cat": "Extension navigateur",
+      "d": "Extension Chrome : feedback sur les productions écrites dans Google Docs, adaptation de pages web, création rapide de quiz.",
+      "needs": [
+        "ecrit",
+        "adapter",
+        "creer"
+      ],
+      "sk": [
+        "ee",
+        "ce"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 2,
+      "langs": "all",
+      "eco": "google",
+      "data": null,
+      "acct": false,
+      "go": "Ouvrez la rédaction d'un élève dans Google Docs et demandez un feedback ciblé sur les temps du passé.",
+      "watch": "Relisez chaque feedback avant de le transmettre à l'élève."
+    },
+    {
+      "n": "Eduaide",
+      "by": "Eduaide.ai",
+      "url": "https://www.eduaide.ai",
+      "cat": "Boîte à outils enseignant",
+      "d": "Générateur de ressources pédagogiques et de plans de cours, avec de nombreux formats d'activités.",
+      "needs": [
+        "planif",
+        "creer"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "lex"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Générez un plan de leçon autour d'une tâche communicative, puis déclinez-le en trois activités.",
+      "watch": "Interface en anglais."
+    },
+    {
+      "n": "Curipod",
+      "by": "Curipod",
+      "url": "https://curipod.com",
+      "cat": "Leçons interactives",
+      "d": "Crée en quelques secondes une leçon interactive (sondages, nuages de mots, questions ouvertes) que les élèves rejoignent avec un code.",
+      "needs": [
+        "creer",
+        "jeu"
+      ],
+      "sk": [
+        "ee",
+        "lex",
+        "io",
+        "cult"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": false,
+      "go": "Créez une leçon d'introduction à un thème culturel avec un nuage de mots et deux questions ouvertes.",
+      "watch": "Gardez la main sur les questions générées avant la séance."
+    },
+    {
+      "n": "to-teach.ai",
+      "by": "to-teach (Allemagne)",
+      "url": "https://to-teach.ai",
+      "cat": "Fiches d'exercices",
+      "d": "Génère des fiches de travail mises en page et exportables, avec un fort souci de conformité au RGPD.",
+      "needs": [
+        "creer",
+        "adapter"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "lex"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": "ue",
+      "acct": true,
+      "go": "Créez une fiche de lecture avec texte, glossaire et questions, puis exportez-la en PDF.",
+      "watch": "Interface principalement en allemand et en anglais."
+    },
+    {
+      "n": "fobizz",
+      "by": "fobizz (Allemagne)",
+      "url": "https://fobizz.com",
+      "cat": "Plateforme scolaire",
+      "d": "Outils d'IA pour l'école hébergés dans l'UE, dont des espaces de discussion IA que les élèves utilisent sans créer de compte.",
+      "needs": [
+        "oral",
+        "ecrit",
+        "creer"
+      ],
+      "sk": [
+        "ee",
+        "io",
+        "ce"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "payant",
+      "level": 2,
+      "langs": "all",
+      "eco": null,
+      "data": "ue",
+      "acct": false,
+      "go": "Ouvrez à la classe un chat « serveur de café à Madrid » pour un jeu de rôle écrit en espagnol.",
+      "watch": "Interface surtout en allemand ; licence payante pour l'établissement."
+    },
+    {
+      "n": "Gliglish",
+      "by": "Gliglish",
+      "url": "https://gliglish.com",
+      "cat": "Conversation orale",
+      "d": "Les élèves parlent à voix haute avec une IA dans des jeux de rôle et reçoivent des corrections.",
+      "needs": [
+        "oral"
+      ],
+      "sk": [
+        "eo",
+        "io",
+        "co"
+      ],
+      "who": "eleves",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Donnez un scénario précis (réserver une chambre d'hôtel) et demandez une capture de la correction finale.",
+      "watch": "Version gratuite limitée en minutes ; nécessite un micro et un compte."
+    },
+    {
+      "n": "Praktika",
+      "by": "Praktika",
+      "url": "https://praktika.ai",
+      "cat": "Conversation orale",
+      "d": "Application avec des avatars tuteurs pour pratiquer l'oral au quotidien.",
+      "needs": [
+        "oral"
+      ],
+      "sk": [
+        "eo",
+        "io",
+        "co"
+      ],
+      "who": "eleves",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": [
+        "anglais"
+      ],
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Proposez-la en travail autonome : 10 minutes par jour sur un thème vu en classe.",
+      "watch": "Centré sur l'anglais ; modèle payant après l'essai."
+    },
+    {
+      "n": "ELSA Speak",
+      "by": "ELSA",
+      "url": "https://elsaspeak.com",
+      "cat": "Prononciation",
+      "d": "Analyse la prononciation son par son et propose des exercices ciblés.",
+      "needs": [
+        "oral"
+      ],
+      "sk": [
+        "eo",
+        "co"
+      ],
+      "who": "eleves",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": [
+        "anglais"
+      ],
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Ciblez un son difficile pour vos élèves (th, schwa) pendant une semaine.",
+      "watch": "Anglais uniquement."
+    },
+    {
+      "n": "Reading Progress / Reading Coach",
+      "by": "Microsoft",
+      "url": "https://www.microsoft.com/education",
+      "cat": "Lecture à voix haute",
+      "d": "Dans Teams, les élèves s'enregistrent en lisant ; l'outil mesure la fluence et repère les mots difficiles.",
+      "needs": [
+        "oral",
+        "adapter"
+      ],
+      "sk": [
+        "eo",
+        "ce",
+        "lex"
+      ],
+      "who": "eleves",
+      "minAge": null,
+      "price": "gratuit",
+      "level": 2,
+      "langs": "all",
+      "eco": "ms",
+      "ecoReq": true,
+      "data": "ecole",
+      "acct": true,
+      "go": "Assignez un court texte à lire à voix haute et suivez les mots mal prononcés de la classe.",
+      "watch": "Nécessite Teams avec comptes scolaires."
+    },
+    {
+      "n": "LanguageTool",
+      "by": "LanguageTool (Allemagne)",
+      "url": "https://languagetool.org",
+      "cat": "Correction écrite",
+      "d": "Correcteur grammatical et stylistique multilingue, utile aux élèves pour se relire et aux enseignants pour repérer les erreurs.",
+      "needs": [
+        "ecrit"
+      ],
+      "sk": [
+        "ee",
+        "lex"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": "ue",
+      "acct": false,
+      "go": "Demandez aux élèves de justifier chaque correction acceptée dans une colonne « pourquoi ».",
+      "watch": "Encadrez l'usage pour éviter la correction automatique sans réflexion."
+    },
+    {
+      "n": "DeepL Write",
+      "by": "DeepL (Allemagne)",
+      "url": "https://www.deepl.com/write",
+      "cat": "Reformulation",
+      "d": "Reformule et améliore un texte écrit en proposant des alternatives de style.",
+      "needs": [
+        "ecrit"
+      ],
+      "sk": [
+        "ee",
+        "lex"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": [
+        "anglais",
+        "allemand",
+        "espagnol",
+        "italien"
+      ],
+      "eco": null,
+      "data": "ue",
+      "acct": false,
+      "go": "Comparez en classe la version d'un élève et la version reformulée : qu'est-ce qui a changé et pourquoi ?",
+      "watch": "Langues prises en charge limitées : vérifiez la vôtre."
+    },
+    {
+      "n": "Grammarly",
+      "by": "Grammarly",
+      "url": "https://www.grammarly.com",
+      "cat": "Correction écrite",
+      "d": "Correcteur et assistant d'écriture très complet, pour l'anglais.",
+      "needs": [
+        "ecrit"
+      ],
+      "sk": [
+        "ee",
+        "lex"
+      ],
+      "who": "both",
+      "minAge": 13,
+      "price": "freemium",
+      "level": 1,
+      "langs": [
+        "anglais"
+      ],
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Utilisez-le en fin de rédaction, après une première relecture sans aide.",
+      "watch": "Anglais uniquement."
+    },
+    {
+      "n": "ElevenLabs",
+      "by": "ElevenLabs",
+      "url": "https://elevenlabs.io",
+      "cat": "Synthèse vocale",
+      "d": "Transforme vos textes en audio naturel, avec des voix et accents variés, pour créer vos propres documents de compréhension à l'audition.",
+      "needs": [
+        "media",
+        "creer"
+      ],
+      "sk": [
+        "co"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 2,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Enregistrez un dialogue à deux voix avec des accents différents (britannique et américain, flamand et néerlandais…).",
+      "watch": "Quota gratuit limité ; mentionnez aux élèves que la voix est synthétique."
+    },
+    {
+      "n": "Canva (Magic Studio)",
+      "by": "Canva",
+      "url": "https://www.canva.com/education",
+      "cat": "Visuels et présentations",
+      "d": "Affiches, présentations et vidéos courtes avec génération de texte et d'images ; gratuit pour les enseignants via Canva Éducation.",
+      "needs": [
+        "media",
+        "creer"
+      ],
+      "sk": [
+        "ce",
+        "ee",
+        "cult"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "gratuit",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Faites créer aux élèves une affiche de voyage pour une ville du pays cible, texte rédigé par eux.",
+      "watch": "Vérification d'éligibilité enseignant pour l'accès gratuit."
+    },
+    {
+      "n": "Synthesia",
+      "by": "Synthesia",
+      "url": "https://www.synthesia.io",
+      "cat": "Vidéo avec avatar",
+      "d": "Crée des vidéos où un avatar parle votre texte dans de nombreuses langues.",
+      "needs": [
+        "media"
+      ],
+      "sk": [
+        "co",
+        "cult"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "payant",
+      "level": 2,
+      "langs": "all",
+      "eco": null,
+      "data": "ue",
+      "acct": true,
+      "go": "Produisez une consigne vidéo de 60 secondes en langue cible pour lancer une tâche.",
+      "watch": "Offre gratuite très limitée ; signalez que la vidéo est générée par IA."
+    },
+    {
+      "n": "Suno",
+      "by": "Suno",
+      "url": "https://suno.com",
+      "cat": "Chansons",
+      "d": "Génère une chanson complète à partir de paroles : idéal pour mémoriser vocabulaire et structures.",
+      "needs": [
+        "media",
+        "jeu"
+      ],
+      "sk": [
+        "co",
+        "lex"
+      ],
+      "who": "prof",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Écrivez avec la classe des paroles sur les verbes irréguliers, puis générez la chanson.",
+      "watch": "Vérifiez la prononciation et les conditions d'utilisation de la version gratuite."
+    },
+    {
+      "n": "Wayground (ex-Quizizz)",
+      "by": "Wayground",
+      "url": "https://wayground.com",
+      "cat": "Quiz",
+      "d": "Génère des quiz à partir d'un texte, d'un PDF ou d'une vidéo, en direct ou en devoir.",
+      "needs": [
+        "jeu",
+        "creer"
+      ],
+      "sk": [
+        "lex",
+        "ce",
+        "co"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": false,
+      "go": "Importez votre liste de vocabulaire et générez un quiz de révision à faire en devoir.",
+      "watch": "Relisez les questions générées (distracteurs parfois ambigus)."
+    },
+    {
+      "n": "Kahoot!",
+      "by": "Kahoot!",
+      "url": "https://kahoot.com",
+      "cat": "Quiz",
+      "d": "Quiz en direct très connus des élèves, avec génération de questions par IA.",
+      "needs": [
+        "jeu"
+      ],
+      "sk": [
+        "lex",
+        "ce",
+        "cult"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": false,
+      "go": "Générez un quiz culturel sur une fête du pays cible pour clôturer la séance.",
+      "watch": "Fonctions IA réservées à certaines offres."
+    },
+    {
+      "n": "Quizlet",
+      "by": "Quizlet",
+      "url": "https://quizlet.com",
+      "cat": "Vocabulaire",
+      "d": "Listes de vocabulaire, cartes mémoire et jeux ; l'IA transforme vos notes en cartes et exercices.",
+      "needs": [
+        "jeu",
+        "creer"
+      ],
+      "sk": [
+        "lex"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Créez une liste par unité et laissez les élèves s'entraîner en mode « Apprendre ».",
+      "watch": "Plusieurs fonctions avancées sont payantes."
+    },
+    {
+      "n": "Language Reactor",
+      "by": "Language Reactor",
+      "url": "https://www.languagereactor.com",
+      "cat": "Compréhension audiovisuelle",
+      "d": "Extension qui affiche des sous-titres doubles et des traductions de mots sur YouTube et Netflix.",
+      "needs": [
+        "adapter",
+        "jeu"
+      ],
+      "sk": [
+        "co",
+        "lex",
+        "cult"
+      ],
+      "who": "eleves",
+      "minAge": null,
+      "price": "freemium",
+      "level": 2,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": false,
+      "go": "Proposez une série en autonomie avec un carnet de 10 expressions à relever par épisode.",
+      "watch": "Extension Chrome ; certaines fonctions sont payantes."
+    },
+    {
+      "n": "Edpuzzle",
+      "by": "Edpuzzle",
+      "url": "https://edpuzzle.com",
+      "cat": "Vidéo interactive",
+      "d": "Insère des questions dans une vidéo ; l'IA peut les proposer automatiquement.",
+      "needs": [
+        "creer",
+        "jeu"
+      ],
+      "sk": [
+        "co",
+        "lex",
+        "cult"
+      ],
+      "who": "both",
+      "minAge": null,
+      "price": "freemium",
+      "level": 1,
+      "langs": "all",
+      "eco": null,
+      "data": null,
+      "acct": true,
+      "go": "Ajoutez trois arrêts dans un reportage de 4 minutes pour vérifier la compréhension.",
+      "watch": "Nombre de vidéos limité en version gratuite."
+    }
+  ],
+  "questions": [
+    {
+      "id": "need",
+      "s": "Besoin",
+      "t": "De quoi avez-vous besoin ?",
+      "h": "Choisissez votre besoin principal.",
+      "type": "one",
+      "o": [
+        [
+          "creer",
+          "Créer des exercices et des fiches",
+          "Textes à trous, questions de compréhension, dialogues"
+        ],
+        [
+          "adapter",
+          "Adapter un texte ou différencier",
+          "Simplifier un document authentique, plusieurs niveaux"
+        ],
+        [
+          "oral",
+          "Faire pratiquer l'oral",
+          "Conversation, prononciation, lecture à voix haute"
+        ],
+        [
+          "ecrit",
+          "Corriger et commenter l'écrit",
+          "Feedback, relecture, révision des productions"
+        ],
+        [
+          "media",
+          "Produire de l'audio, de la vidéo, des images",
+          "Documents sonores, visuels, chansons"
+        ],
+        [
+          "jeu",
+          "Réviser en jouant",
+          "Quiz, vocabulaire, activités ludiques"
+        ],
+        [
+          "planif",
+          "Planifier une séquence ou une leçon",
+          "Objectifs, étapes, grilles d'évaluation"
+        ]
+      ]
+    },
+    {
+      "id": "sk",
+      "s": "Compét.",
+      "t": "Quelles compétences visez-vous ?",
+      "h": "Plusieurs choix possibles. Facultatif.",
+      "type": "many",
+      "o": [
+        [
+          "co",
+          "Compréhension à l'audition",
+          ""
+        ],
+        [
+          "ce",
+          "Compréhension à la lecture",
+          ""
+        ],
+        [
+          "eo",
+          "Expression orale",
+          ""
+        ],
+        [
+          "ee",
+          "Expression écrite",
+          ""
+        ],
+        [
+          "io",
+          "Interaction orale",
+          ""
+        ],
+        [
+          "lex",
+          "Vocabulaire et grammaire",
+          ""
+        ],
+        [
+          "cult",
+          "Culture et interculturel",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "who",
+      "s": "Qui",
+      "t": "Qui va utiliser l'outil ?",
+      "h": "Cela change les règles d'âge et de comptes.",
+      "type": "one",
+      "o": [
+        [
+          "prof",
+          "Moi seul·e",
+          "Pour préparer ou corriger"
+        ],
+        [
+          "classe",
+          "Mes élèves, en classe avec moi",
+          "Activité guidée, souvent projetée"
+        ],
+        [
+          "auto",
+          "Mes élèves, en autonomie",
+          "À la maison ou en travail individuel"
+        ]
+      ]
+    },
+    {
+      "id": "age",
+      "s": "Public",
+      "t": "Quel est votre public ?",
+      "h": "",
+      "type": "one",
+      "o": [
+        [
+          "p",
+          "Primaire",
+          "Moins de 12 ans"
+        ],
+        [
+          "s1",
+          "Secondaire, 12 à 15 ans",
+          ""
+        ],
+        [
+          "s2",
+          "Secondaire, 15 à 18 ans",
+          ""
+        ],
+        [
+          "ad",
+          "Adultes ou enseignement supérieur",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "lang",
+      "s": "Langue",
+      "t": "Quelle langue enseignez-vous ?",
+      "h": "",
+      "type": "one",
+      "o": [
+        [
+          "anglais",
+          "Anglais",
+          ""
+        ],
+        [
+          "neerlandais",
+          "Néerlandais",
+          ""
+        ],
+        [
+          "allemand",
+          "Allemand",
+          ""
+        ],
+        [
+          "espagnol",
+          "Espagnol",
+          ""
+        ],
+        [
+          "italien",
+          "Italien",
+          ""
+        ],
+        [
+          "autre",
+          "Une autre langue",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "budget",
+      "s": "Budget",
+      "t": "Quel est votre budget ?",
+      "h": "",
+      "type": "one",
+      "o": [
+        [
+          "gratuit",
+          "Gratuit uniquement",
+          ""
+        ],
+        [
+          "freemium",
+          "Une version gratuite limitée me convient",
+          ""
+        ],
+        [
+          "payant",
+          "Payant possible",
+          "Licence personnelle ou d'établissement"
+        ]
+      ]
+    },
+    {
+      "id": "level",
+      "s": "Aisance",
+      "t": "Comment vous sentez-vous avec le numérique ?",
+      "h": "",
+      "type": "one",
+      "o": [
+        [
+          "1",
+          "Je débute",
+          "Je veux un outil simple, prêt à l'emploi"
+        ],
+        [
+          "2",
+          "Je suis à l'aise",
+          "Je teste volontiers de nouveaux outils"
+        ],
+        [
+          "3",
+          "Je suis avancé·e",
+          "Les réglages ne me font pas peur"
+        ]
+      ]
+    },
+    {
+      "id": "eco",
+      "s": "Environ.",
+      "t": "Quel environnement utilise votre école ?",
+      "h": "",
+      "type": "one",
+      "o": [
+        [
+          "ms",
+          "Microsoft 365 / Teams",
+          ""
+        ],
+        [
+          "google",
+          "Google Workspace / Classroom",
+          ""
+        ],
+        [
+          "none",
+          "Aucun en particulier",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "data",
+      "s": "Données",
+      "t": "Quelle importance pour la protection des données ?",
+      "h": "RGPD, comptes élèves, hébergement.",
+      "type": "one",
+      "o": [
+        [
+          "max",
+          "Priorité absolue",
+          "Pas de compte élève, hébergement européen de préférence"
+        ],
+        [
+          "mid",
+          "Importante mais flexible",
+          ""
+        ],
+        [
+          "low",
+          "Pas un critère décisif",
+          ""
+        ]
+      ]
+    }
+  ],
+  "labels": {
+    "needs": {
+      "creer": "créer des exercices",
+      "adapter": "adapter et différencier",
+      "oral": "la pratique orale",
+      "ecrit": "le travail sur l'écrit",
+      "media": "produire des médias",
+      "jeu": "réviser en jouant",
+      "planif": "planifier"
+    },
+    "skills": {
+      "co": "compréhension à l'audition",
+      "ce": "compréhension à la lecture",
+      "eo": "expression orale",
+      "ee": "expression écrite",
+      "io": "interaction orale",
+      "lex": "vocabulaire et grammaire",
+      "cult": "culture"
+    },
+    "ages": {
+      "p": 8,
+      "s1": 12,
+      "s2": 15,
+      "ad": 18
+    },
+    "prices": {
+      "gratuit": "Gratuit",
+      "freemium": "Gratuit limité",
+      "payant": "Payant"
+    },
+    "ecosystems": {
+      "ms": "Microsoft 365",
+      "google": "Google Workspace"
+    }
+  }
+}

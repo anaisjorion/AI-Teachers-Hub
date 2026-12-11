@@ -1,0 +1,81 @@
+# AI Hub — règles du projet
+
+Ce projet reconstruit en **Next.js** le site Google Sites « Language Teachers AI Hub » de l'école Saint-Stanislas :
+https://sites.google.com/saintstanislas.be/aihub
+
+Les prompts sont rangés dans **Firebase (Firestore)**.
+
+La responsable du projet est une enseignante, pas une développeuse. Elle avance **étape par étape** et donne son « go » avant chaque nouvelle étape.
+
+## Règle n°1 — Le contenu est intouchable
+
+Le texte du site d'origine doit se retrouver **mot pour mot** dans le nouveau site : pages, fiches outils, prompts et textes des applications.
+
+- Ne jamais reformuler, corriger, traduire, résumer, raccourcir ou « améliorer » un texte du site d'origine. Cela vaut aussi pour les fautes de frappe, la ponctuation et les apostrophes (`'` et `’` sont deux caractères différents).
+- Ne jamais inventer de contenu pour les 13 pages qui n'ont qu'un titre. Elles restent vides, avec leur titre, tant que la responsable n'a pas fourni le texte.
+- Toute modification de contenu doit être **demandée explicitement** par la responsable. Après une telle modification, on met à jour la référence des tests (voir plus bas) dans un enregistrement Git séparé, avec un message qui l'explique.
+
+## Règle n°2 — `source/` est une archive en lecture seule
+
+`source/` contient la copie exacte du site d'origine, faite le 11 décembre 2026 :
+
+| Dossier | Contenu |
+|---|---|
+| `source/html/` | Copie brute de chaque page |
+| `source/pages/` | Le texte de chaque page en Markdown |
+| `source/embeds/` | Le code des 2 applications intégrées (banque de prompts, assistant « Quel outil choisir ? ») |
+| `source/gdocs/` | Les 15 Google Docs intégrés (fiches outils et un prompt « Audition ») |
+| `source/INVENTAIRE.md` | L'inventaire lisible de tout le site |
+
+**Ne jamais modifier, déplacer ou supprimer un fichier de `source/`.** Le test `tests/source.test.mjs` le vérifie octet par octet.
+
+## Règle n°3 — Les tests ne se contournent pas
+
+```
+npm test              # tous les tests
+npm run test:source   # seulement l'intégrité de source/
+npm run reference     # régénère tests/reference/ à partir de source/
+```
+
+- `tests/reference/*.json` est **généré** par `scripts/build-reference.mjs` à partir de `source/`. On ne le modifie jamais à la main.
+- Si un test échoue, on corrige **le site**, jamais le test ni la référence. Seule exception : une décision explicite de la responsable (nouvelle adresse de page, contenu modifié à sa demande), à expliquer dans l'enregistrement Git.
+- Les tests de pages (`tests/site.test.mjs`) lisent le site construit en **export statique** dans `out/`. Next.js doit donc rester configuré avec `output: 'export'`, sinon ces tests ne peuvent rien vérifier.
+- Les données des applications doivent se trouver dans `content/prompts.json` (envoyé ensuite dans Firestore) et `content/tools.json`, avec la même structure que `tests/reference/prompts.json` et `tests/reference/tool-chooser.json`. `tests/data.test.mjs` compare ces fichiers champ par champ.
+
+## Adresses des pages
+
+L'adresse d'une page est le chemin Google Sites **sans accents**. L'accueil devient `/`. La liste complète est dans `tests/reference/pages.json` (champ `route`). Exemples :
+
+- `accueil` → `/`
+- `ai-essentials/découvrir-lia-générative` → `/ai-essentials/decouvrir-lia-generative`
+- `language-corners/español` → `/language-corners/espanol`
+
+Les fiches outils (Google Docs) apparaissent sur `/ai-tools`, comme dans l'original. Le prompt « Audition » apparaît sur `/prompt-library/audition`.
+
+## Menu
+
+Il reproduit celui de l'original : Accueil · AI ESSENTIALS (7 sous-pages) · AI TOOLS (Quel outil choisir?) · TEACHING LANGUAGES WITH AI · PROMPT LIBRARY (Audition) · LANGUAGE CORNERS (English, Nederlands, Deutsch, Español) · ASSESSMENT & AI · SHARE & CONNECT · AI ETHICS & SAFETY.
+
+L'entrée « Autres » de Google Sites n'est **pas** une page : Google la crée quand le menu est trop large.
+
+## Environnement
+
+- Windows 11, dossier synchronisé par OneDrive. Node.js 26 (LTS), npm 11, Git 2.56.
+- Dans PowerShell, appeler `npm.cmd` et `npx.cmd` (les scripts `.ps1` peuvent être bloqués).
+- Ne jamais enregistrer de clé ou de secret dans Git : configuration Firebase dans `.env.local` (ignoré par Git), exemple dans `.env.example`.
+
+## Façon de travailler
+
+- Écrire en **français**, avec des mots simples, et expliquer chaque étape avant de la faire.
+- Attendre le « go » de la responsable avant de commencer une nouvelle étape du plan.
+- Enregistrer (commit Git) à la fin de chaque étape, avec un message en français.
+
+## Plan
+
+0. ✅ Relier l'ordinateur
+1. ✅ Copier le contenu du site d'origine (`source/`)
+2. ✅ Installer Node.js et Git
+3. ✅ Harnais : ce fichier, la référence et les tests
+4. Créer le site Next.js avec le même contenu
+5. Firebase : créer le projet et y ranger les prompts
+6. Lancer le site sur l'ordinateur et le comparer à l'original
