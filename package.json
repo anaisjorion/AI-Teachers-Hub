@@ -11,6 +11,7 @@
     "firestore:push": "node scripts/firestore.mjs push",
     "firestore:check": "node scripts/firestore.mjs check",
     "reference": "node scripts/build-reference.mjs",
+    "additions": "node scripts/build-additions.mjs",
     "test": "node --test --test-reporter=spec \"tests/*.test.mjs\"",
     "test:source": "node --test --test-reporter=spec tests/source.test.mjs"
   },

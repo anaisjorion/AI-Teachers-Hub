@@ -1,0 +1,105 @@
+[
+  {
+    "slug": "ai-essentials__les-limites-et-les-risques-de-lia",
+    "route": "/ai-essentials/les-limites-et-les-risques-de-lia",
+    "title": "Les limites et les risques de l'IA",
+    "blocks": [
+      "Pourquoi faut-il garder un regard critique ?",
+      "Les outils d'intelligence artificielle peuvent être très utiles, mais ils ne sont pas infaillibles. Ils peuvent produire des réponses incorrectes, incomplètes, biaisées ou inadaptées au contexte.",
+      "1. Les informations erronées",
+      "Une IA peut inventer des faits, des références bibliographiques, des citations ou des explications grammaticales.",
+      "Exemple : un outil peut attribuer une règle grammaticale allemande à un mauvais cas ou inventer une référence à un ouvrage pédagogique.",
+      "2. Les biais et les stéréotypes",
+      "Les modèles apprennent à partir de données qui peuvent refléter des préjugés ou des déséquilibres présents dans la société.",
+      "Exemple : une IA peut associer certains métiers à un genre particulier ou proposer des représentations culturelles stéréotypées.",
+      "3. Les erreurs linguistiques",
+      "Les outils peuvent produire des phrases grammaticalement incorrectes, des traductions maladroites ou des expressions peu naturelles.",
+      "Exemple : une traduction littérale peut être grammaticalement possible, mais ne pas correspondre à l'expression réellement utilisée par un locuteur natif.",
+      "4. Les problèmes de contexte",
+      "Une IA peut mal interpréter une consigne, ne pas comprendre une nuance culturelle ou proposer un contenu inadapté à l'âge et au niveau des élèves.",
+      "5. Les questions de droits d'auteur",
+      "Les contenus générés peuvent soulever des questions relatives aux sources, aux licences et à la réutilisation des œuvres. Il est important de respecter les droits des créateurs et les conditions d'utilisation des outils.",
+      "Comment limiter ces risques ?",
+      "Vérifier les informations importantes à partir de sources fiables.",
+      "Contrôler les exemples linguistiques.",
+      "Comparer plusieurs sources lorsque c'est nécessaire.",
+      "Repérer les stéréotypes et les représentations biaisées.",
+      "Ne pas utiliser automatiquement un contenu généré avec les élèves.",
+      "Conserver la responsabilité éditoriale et pédagogique du document final.",
+      "Petit défi pédagogique",
+      "Demandez à un outil d'IA de créer cinq phrases en allemand utilisant le datif et l'accusatif. Vérifiez ensuite les cas employés, les articles et les terminaisons.",
+      "L'objectif est de montrer qu'une IA peut aider à produire des exercices, mais qu'elle ne garantit pas leur exactitude."
+    ],
+    "links": [],
+    "embeds": []
+  },
+  {
+    "slug": "ai-essentials__utiliser-lia-de-maniere-responsable",
+    "route": "/ai-essentials/utiliser-lia-de-maniere-responsable",
+    "title": "Utiliser l'IA de manière responsable",
+    "blocks": [
+      "Une utilisation responsable de l'IA à l'école",
+      "L'utilisation de l'intelligence artificielle dans un établissement scolaire nécessite une réflexion sur la protection des données, la confidentialité, les droits d'auteur, l'équité et la responsabilité pédagogique.",
+      "1. Protéger les données personnelles",
+      "Ne transmettez pas à un outil d'IA des informations personnelles ou confidentielles concernant les élèves, les familles ou les collègues sans autorisation et sans cadre institutionnel approprié.",
+      "Évitez notamment :",
+      "les noms et prénoms des élèves ;",
+      "les adresses et coordonnées ;",
+      "les bulletins et résultats individuels ;",
+      "les informations médicales ou familiales ;",
+      "les copies contenant des informations identifiantes.",
+      "Préférez des exemples fictifs ou des documents anonymisés, en tenant compte du fait qu'une anonymisation insuffisante peut permettre de retrouver l'identité d'une personne.",
+      "2. Vérifier les conditions d'utilisation des outils",
+      "Avant d'utiliser un outil, renseignez-vous sur :",
+      "les données collectées ;",
+      "la manière dont elles sont utilisées ;",
+      "leur durée de conservation ;",
+      "les possibilités de suppression ;",
+      "les conditions applicables aux utilisateurs mineurs ;",
+      "les règles définies par votre établissement.",
+      "3. Respecter les droits d'auteur",
+      "Les contenus trouvés ou générés avec l'IA ne sont pas automatiquement libres de droits. Il faut vérifier les conditions de réutilisation des textes, images, sons et vidéos.",
+      "4. Faire preuve de transparence",
+      "Dans un contexte pédagogique, il peut être utile de préciser quand et comment l'IA a été utilisée pour produire une ressource ou réaliser une activité.",
+      "5. Garder l'humain au centre",
+      "L'enseignant reste responsable des contenus proposés, des choix pédagogiques et de l'évaluation des apprentissages.",
+      "La règle d'or",
+      "Ne transmettez jamais à un outil d'IA une information que vous ne seriez pas autorisé à communiquer à un service externe dans le cadre des règles de votre établissement.",
+      "Important : cette page présente des repères généraux et ne remplace pas les consignes de votre direction, de votre délégué à la protection des données (DPO) ou de votre pouvoir organisateur."
+    ],
+    "links": [],
+    "embeds": []
+  },
+  {
+    "slug": "ai-ethics-safety",
+    "route": "/ai-ethics-safety",
+    "title": "AI ETHICS & SAFETY",
+    "blocks": [
+      "Charte IA langues par Anaïs JORION"
+    ],
+    "links": [
+      "https://www.canva.com/design/DAHdbU72OgU/2Vk5TOEvBs6jS5ngEqTcdQ/view?utm_content=DAHdbU72OgU&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+    ],
+    "embeds": [
+      "https://www.canva.com/design/DAHdbU72OgU/2Vk5TOEvBs6jS5ngEqTcdQ/view?embed"
+    ]
+  },
+  {
+    "slug": "language-corners",
+    "route": "/language-corners",
+    "title": "LANGUAGE CORNERS",
+    "blocks": [
+      "Anglais",
+      "Néerlandais",
+      "Allemand",
+      "Espagnol"
+    ],
+    "links": [
+      "/language-corners/english/",
+      "/language-corners/nederlands/",
+      "/language-corners/deutsch/",
+      "/language-corners/espanol/"
+    ],
+    "embeds": []
+  }
+]

@@ -35,7 +35,10 @@ Le texte du site d'origine doit se retrouver **mot pour mot** dans le nouveau si
 npm test              # tous les tests
 npm run test:source   # seulement l'intégrité de source/
 npm run reference     # régénère tests/reference/ à partir de source/
+npm run additions     # photographie les ajouts de la responsable (tests/additions/)
 ```
+
+- **Ajouts de la responsable** (textes, liens, intégrations sur les pages vides de l'original) : `tests/additions.test.mjs` vérifie qu'ils restent mot pour mot, d'après la photographie `tests/additions/additions.json`. Après un ajout ou une modification **demandé(e) par la responsable**, lancer `npm run additions` et enregistrer la photographie dans un enregistrement Git séparé. Ne jamais la régénérer pour faire passer un test.
 
 - `tests/reference/*.json` est **généré** par `scripts/build-reference.mjs` à partir de `source/`. On ne le modifie jamais à la main.
 - Si un test échoue, on corrige **le site**, jamais le test ni la référence. Seule exception : une décision explicite de la responsable (nouvelle adresse de page, contenu modifié à sa demande), à expliquer dans l'enregistrement Git.
