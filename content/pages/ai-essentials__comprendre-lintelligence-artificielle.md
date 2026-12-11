@@ -28,11 +28,11 @@ Par exemple :
 
 **Trois notions à distinguer**
 
-**Intelligence artificielle** : domaine général qui regroupe les technologies permettant à des systèmes informatiques d'effectuer des tâches associées à certaines capacités humaines.
+<span class="accent">**Intelligence artificielle**</span> : domaine général qui regroupe les technologies permettant à des systèmes informatiques d'effectuer des tâches associées à certaines capacités humaines.
 
-**Machine learning** : Méthodes permettant à un système d'apprendre des régularités à partir de données.
+<span class="accent">**Machine learning**</span> : Méthodes permettant à un système d'apprendre des régularités à partir de données.
 
-**IA générative** : Famille de systèmes capables de produire de nouveaux contenus : textes, images, sons, vidéos, etc.
+<span class="accent">**IA générative**</span> : Famille de systèmes capables de produire de nouveaux contenus : textes, images, sons, vidéos, etc.
 
 **Exemple dans l'enseignement des langues**
 

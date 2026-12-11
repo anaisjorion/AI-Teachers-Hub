@@ -33,6 +33,7 @@ export default function PageView({ page }) {
       <section className={`hero${isHome ? '' : ' is-small'}`}>
         <div className="wrap">
           <h1>{page.heading}</h1>
+          {page.heroHtml && <div className="hero-intro" dangerouslySetInnerHTML={{ __html: page.heroHtml }} />}
         </div>
       </section>
       {page.html && <article className="prose" dangerouslySetInnerHTML={{ __html: page.html }} />}

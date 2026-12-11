@@ -87,7 +87,10 @@ button { cursor: pointer; }
   padding-block: clamp(48px, 9vw, 110px); overflow: hidden; }
 .hero::after { content: ''; position: absolute; inset: auto -10% -60% 40%; height: 120%; background: radial-gradient(closest-side, rgba(255, 107, 74, .28), transparent); pointer-events: none; }
 .hero h1 { position: relative; margin: 0; font-size: clamp(32px, 5.2vw, 60px); max-width: 22ch; }
-.hero-sub { position: relative; margin: 14px 0 0; color: #dfe5ff; font-size: 18px; }
+.hero h1 { font-family: var(--font-display), Arial, sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.05; }
+.hero-intro { position: relative; margin-top: 18px; max-width: 62ch; }
+.hero-intro h2 { margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 30px); color: #fff; }
+.hero-intro p { margin: 0; color: #e6ebff; font-size: 18px; font-weight: 600; }
 .hero.is-small { padding-block: clamp(36px, 6vw, 70px); }
 .hero.is-small h1 { font-size: clamp(28px, 4vw, 46px); }
 
@@ -101,6 +104,22 @@ button { cursor: pointer; }
 .prose li { margin: .3em 0; }
 .prose li > p { margin: 0; }
 .prose strong { font-weight: 700; }
+
+/* Mises en forme du site d'origine (turquoise #16a3a3, polices Passion One et Righteous). */
+.prose .accent { color: #16a3a3; }
+.prose .slogan { color: #16a3a3; font-size: 1.1em; font-weight: 600; }
+.prose .slogan.is-display { text-align: center; font-family: var(--font-display), Arial, sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; margin: .2em 0 .8em; }
+.prose .display { font-family: var(--font-display), Arial, sans-serif; color: #172c46; font-size: 1.35em; line-height: 1.25; }
+
+/* Cartes (page AI Essentials) : grille, comme dans l'original. */
+/* La grille déborde de la colonne de texte pour avoir 4 cartes par ligne, comme l'original. */
+.prose .page-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 1.2em 0 1.2em 50%; width: min(1040px, calc(100vw - 32px)); transform: translateX(-50%); }
+@media (max-width: 860px) { .prose .page-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .prose .page-cards { grid-template-columns: minmax(0, 1fr); } }
+.prose .page-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--card); }
+.prose .page-card p { margin: 0; }
+.prose .page-card p:first-child { font-family: var(--font-cards), Arial, sans-serif; color: #172c46; margin-bottom: 6px; line-height: 1.3; }
+.prose .page-card p + p { color: var(--mut); font-size: 16px; }
 .prose table { border-collapse: collapse; width: 100%; margin: 1em 0 1.6em; font-size: 16px; }
 .prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { background: var(--soft); font-weight: 700; }

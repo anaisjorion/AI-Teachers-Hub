@@ -1,9 +1,12 @@
 import Link from 'next/link';
-import { Figtree } from 'next/font/google';
+import { Figtree, Passion_One, Righteous } from 'next/font/google';
 import Nav from '@/components/Nav';
 import './globals.css';
 
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '800'], display: 'swap' });
+// Polices du site d'origine : Passion One (titres, slogans) et Righteous (titres des cartes).
+const passionOne = Passion_One({ subsets: ['latin', 'latin-ext'], weight: ['400', '700'], display: 'swap', variable: '--font-display' });
+const righteous = Righteous({ subsets: ['latin', 'latin-ext'], weight: '400', display: 'swap', variable: '--font-cards' });
 
 export const metadata = {
   title: { default: 'AI Hub', template: 'AI Hub - %s' },
@@ -12,7 +15,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={figtree.className}>
+    <html lang="fr" className={`${figtree.className} ${passionOne.variable} ${righteous.variable}`}>
       <body>
         <a className="skip" href="#contenu">Passer au contenu principal</a>
         <header className="site-header">

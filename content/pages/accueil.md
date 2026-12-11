@@ -10,7 +10,7 @@ source: https://sites.google.com/saintstanislas.be/aihub/accueil
 
 <!-- section 2 -->
 
-Bienvenue sur le Hub IA des professeurs de langues!
+<p class="display">Bienvenue sur le Hub IA des professeurs de langues!</p>
 
 Bienvenue dans notre espace collaboratif dédié à l'intelligence artificielle et à l'enseignement des langues vivantes.
 
@@ -18,6 +18,6 @@ Que vous enseigniez l'anglais, le néerlandais, l'allemand ou l'espagnol, ce hub
 
 Notre objectif n'est pas de remplacer les enseignants par l'IA, mais de leur donner les moyens d'agir grâce à une utilisation responsable et créative de la technologie.
 
-Explorez. Expérimentez. Partagez. Progressez.
+<p class="slogan">Explorez. Expérimentez. Partagez. Progressez.</p>
 
 Mettons l'IA au service de l'enseignement des langues!

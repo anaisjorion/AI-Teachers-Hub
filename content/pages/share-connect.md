@@ -10,7 +10,7 @@ source: https://sites.google.com/saintstanislas.be/aihub/share-connect
 
 <!-- section 2 -->
 
-Partager. Découvrir. Adapter. Collaborer.
+<p class="slogan is-display">Partager. Découvrir. Adapter. Collaborer.</p>
 
 **Bienvenue dans la banque de ressources pédagogiques IA!**
 
