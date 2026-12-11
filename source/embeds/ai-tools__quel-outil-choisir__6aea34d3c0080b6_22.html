@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant d'orientation IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, encourageant, clair pour des enseignants pressés
+   IDEA un passeport de langues : chaque réponse appose un tampon, le résultat est un visa vers les bons outils
+   PICTURE le questionnaire lui-même, grand, sous une bande cobalt avec la rangée de tampons
+   COLOUR blanc, cobalt #2346d8 en bande pleine, bleu pâle pour les surfaces, corail #ff6b4a pour le choix et l'action
+   TYPE Figtree 800 pour les titres, Figtree 400/600 pour le texte
+   LAYOUT laptop : bande titre + tampons, puis question pleine largeur en grille de tuiles ; téléphone : une colonne */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#11152a,#eef0fb);--mut:light-dark(#4a5170,#a9b0cf);--blue:light-dark(#2346d8,#1d3290);--soft:light-dark(#eef1ff,#171d36);--line:light-dark(#d3d9f2,#2c3458);--cor:#ff6b4a;--corInk:light-dark(#c23a1c,#ff8a6e);--card:light-dark(#ffffff,#141a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+.top h1{font-size:clamp(32px,4.4vw,50px)}
+.top p{margin:10px 0 0;max-width:56ch;color:#dfe5ff;font-size:17px}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;max-width:420px;justify-content:flex-end}
+.st{width:44px;height:44px;border-radius:50%;border:2px dashed #9fb0ff;display:grid;place-items:center;font-size:13px;font-weight:600;color:#c9d3ff;background:none;padding:0}
+.st.done{border:2px solid #fff;background:#fff;color:var(--blue);transform:rotate(-8deg)}
+.st.now{border-style:solid;border-color:var(--cor);color:#fff}
+.st:disabled{cursor:default}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}.stamps{justify-content:flex-start;max-width:none}.st{width:36px;height:36px}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Quel outil d'IA pour ma classe de langues ?</h1>
+      <p>Répondez à neuf questions courtes. L'assistant vous propose les outils les plus adaptés, explique pourquoi et vous donne une idée pour démarrer.</p>
+    </div>
+    <nav class="stamps" id="stamps" aria-label="Étapes du questionnaire"></nav>
+  </div>
+</header>
+
+<style>
+.q{max-width:1180px;margin:0 auto}
+.qmeta{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:14px;font-weight:600}
+.bar{height:6px;background:var(--soft);border-radius:6px;margin:10px 0 28px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cor);border-radius:6px;transition:width .35s ease}
+.q h2{font-size:clamp(28px,3.4vw,40px)}
+.q .hint{color:var(--mut);margin:8px 0 24px;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:16px 18px;min-height:44px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--blue)}
+.opt[aria-pressed=true]{border-color:var(--cor);background:color-mix(in srgb,var(--cor) 9%,var(--card))}
+.opt .tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center}
+.opt.multi .tick{border-radius:6px}
+.opt[aria-pressed=true] .tick{background:var(--cor);border-color:var(--cor)}
+.opt[aria-pressed=true] .tick::after{content:"";width:8px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opt b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.opt small{display:block;color:var(--mut);font-size:14px;margin-top:3px;line-height:1.4}
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:11px 22px;font-weight:600;min-height:44px}
+.btn.main{background:var(--cor);border-color:var(--cor);color:#1a0b05}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.link{border:0;background:none;padding:11px 4px;text-decoration:underline;color:var(--mut)}
+</style>
+<main class="band" id="app" aria-live="polite"></main>
+
+<style>
+.res h2{font-size:clamp(30px,3.6vw,44px)}
+.res .lead{color:var(--mut);font-size:17px;margin:10px 0 26px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:stretch}
+.card{border:2px solid var(--line);border-radius:18px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:14px}
+.card.first{border-color:var(--blue);box-shadow:inset 0 6px 0 var(--blue)}
+.card h3{font-size:26px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800;font-size:15px}
+.meter span{height:10px;border-radius:10px;background:var(--soft);overflow:hidden}
+.meter span i{display:block;height:100%;background:var(--blue)}
+.card p{margin:0}
+.card h4{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--mut)}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+.go{background:var(--soft);border-radius:12px;padding:12px 14px}
+.warn li::marker{color:var(--corInk)}
+.card a.visit{margin-top:auto;align-self:flex-start;color:var(--blue);font-weight:600;padding:8px 0}
+:root[data-theme=dark] .card a.visit{color:#9fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card a.visit{color:#9fb0ff}}
+.more{margin-top:34px}
+.more h3,.recap h3{font-size:22px;margin-bottom:12px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 140px 52px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mrow b{font-weight:600}.mrow small{display:block;color:var(--mut);font-size:14px}
+.mrow .meter{grid-template-columns:minmax(0,1fr)}
+.mrow em{font-style:normal;font-weight:800;text-align:right}
+.recap{margin-top:34px;background:var(--soft);border-radius:18px;padding:20px 22px}
+.rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 24px}
+.rl div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 0}
+.rl span{color:var(--mut);font-size:14px}
+.rl button{border:0;background:none;color:var(--ink);font-weight:600;text-align:right;text-decoration:underline;text-decoration-color:var(--line);padding:6px 0;min-height:36px}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:22px}
+.note{color:var(--mut);font-size:14px;margin-top:26px}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr) 48px}.mrow .meter{display:none}}
+</style>
+
+<style>
+.cat{border-top:1px solid var(--line)}
+.cat summary{cursor:pointer;font-weight:600;padding:4px 0;min-height:44px;display:flex;align-items:center}
+.tbl{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+td a{color:inherit}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600;flex:none}}
+</style>
+<section class="band cat">
+  <div class="wrap">
+    <details>
+      <summary id="catSum">Voir tout le catalogue d'outils</summary>
+      <p class="note" style="margin-top:6px">Tarifs, limites d'âge et fonctions changent souvent : vérifiez-les sur le site de chaque outil avant de le recommander à vos collègues ou à vos élèves.</p>
+      <div class="tbl"><table class="stack"><thead><tr><th>Outil</th><th>Type</th><th>Pour</th><th>Prix</th><th>Langues</th></tr></thead><tbody id="catBody"></tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<script>
+{
+/* ================= CATALOGUE — modifiez ou complétez ici =================
+ needs : creer | adapter | oral | ecrit | media | jeu | planif (le premier = spécialité)
+ sk    : co | ce | eo | ee | io | lex | cult
+ who   : prof | eleves | both      minAge : âge minimum pour un usage élève (null = pas de limite connue)
+ price : gratuit | freemium | payant   level : 1 facile, 2 intermédiaire, 3 avancé
+ langs : 'all' ou liste parmi anglais, neerlandais, allemand, espagnol, italien
+ eco   : ms | google | null (ecoReq = l'outil exige cet environnement)
+ data  : ue (entreprise/hébergement européen) | ecole (compte scolaire protégé) | null ; acct = compte élève requis */
+const TOOLS=[
+{n:'ChatGPT',by:'OpenAI',url:'https://chatgpt.com',cat:'Assistant généraliste',d:'Génère textes, dialogues, exercices et corrections dans toutes les langues ; le mode vocal permet de converser à l\'oral.',needs:['creer','adapter','planif','ecrit','oral'],sk:['ce','ee','eo','io','lex','cult'],who:'both',minAge:13,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'« Rédige un dialogue de 12 répliques niveau A2 au restaurant, puis 5 questions de compréhension et le corrigé. »',watch:'Moins de 18 ans : accord parental requis ; vérifiez la politique de votre établissement.'},
+{n:'Claude',by:'Anthropic',url:'https://claude.ai',cat:'Assistant généraliste',d:'Très à l\'aise pour rédiger, adapter des textes au niveau CECRL, construire des séquences et des grilles d\'évaluation.',needs:['planif','creer','adapter','ecrit'],sk:['ce','ee','lex','cult'],who:'prof',minAge:18,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'« Construis une séquence de 6 leçons B1 sur le thème de l\'environnement, avec tâche finale et grille critériée. »',watch:'Réservé aux adultes : à utiliser pour votre préparation, pas par les élèves.'},
+{n:'Le Chat',by:'Mistral AI',url:'https://chat.mistral.ai',cat:'Assistant généraliste',d:'Assistant d\'une entreprise française, pratique pour préparer cours, textes et exercices.',needs:['creer','planif','adapter','ecrit'],sk:['ce','ee','lex'],who:'prof',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:'ue',acct:true,go:'« Simplifie ce texte au niveau A2 en gardant les informations clés, puis propose 8 mots de vocabulaire à pré-enseigner. »',watch:'Usage élève : vérifiez les conditions d\'âge en vigueur.'},
+{n:'Microsoft Copilot',by:'Microsoft',url:'https://copilot.microsoft.com',cat:'Assistant intégré',d:'Avec votre compte scolaire Microsoft 365, rédigez et adaptez des supports directement dans Word, PowerPoint et Teams.',needs:['creer','adapter','planif'],sk:['ce','ee','lex'],who:'prof',minAge:13,price:'gratuit',level:1,langs:'all',eco:'ms',data:'ecole',acct:true,go:'Dans Word : « Transforme ce document en fiche d\'exercices avec un texte à trous et un vrai/faux. »',watch:'Fonctions disponibles selon la licence de l\'établissement ; accès élèves décidé par l\'administrateur.'},
+{n:'Gemini',by:'Google',url:'https://gemini.google.com',cat:'Assistant intégré',d:'Avec Google Workspace for Education, génère et adapte des contenus dans Docs, Slides et Classroom.',needs:['creer','adapter','planif','oral'],sk:['ce','ee','eo','lex'],who:'both',minAge:13,price:'gratuit',level:1,langs:'all',eco:'google',data:'ecole',acct:true,go:'Dans Classroom : générez un quiz de compréhension à partir d\'une vidéo YouTube en langue cible.',watch:'Accès élèves selon les réglages de l\'administrateur de l\'établissement.'},
+{n:'NotebookLM',by:'Google',url:'https://notebooklm.google.com',cat:'Analyse de documents',d:'Travaille uniquement à partir de vos sources (textes, PDF, vidéos) et peut en tirer un podcast audio dans la langue choisie.',needs:['adapter','media','creer'],sk:['co','ce','lex','cult'],who:'prof',minAge:null,price:'gratuit',level:2,langs:'all',eco:'google',data:null,acct:true,go:'Importez trois articles sur un thème et générez un résumé audio en langue cible comme support de compréhension à l\'audition.',watch:'Vérifiez l\'audio généré avant diffusion (registre, erreurs de prononciation).'},
+{n:'MagicSchool',by:'MagicSchool AI',url:'https://www.magicschool.ai',cat:'Boîte à outils enseignant',d:'Des dizaines de générateurs prêts à l\'emploi : exercices, grilles, rétroactions, textes nivelés, plans de cours.',needs:['creer','planif','ecrit','adapter'],sk:['ce','ee','lex'],who:'prof',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'Outil « Text Dependent Questions » : collez un texte en néerlandais et demandez des questions en néerlandais.',watch:'Interface en anglais ; précisez la langue de sortie dans chaque demande.'},
+{n:'Twee',by:'Twee',url:'https://twee.com',cat:'Pensé pour les langues',d:'Conçu pour les professeurs de langues : exercices à partir d\'une vidéo YouTube, dialogues, textes et vocabulaire par niveau CECRL.',needs:['creer','adapter'],sk:['co','ce','lex','ee','cult'],who:'prof',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'Collez le lien d\'une vidéo YouTube et générez questions ouvertes, vrai/faux et vocabulaire clé en un clic.',watch:'Pensé d\'abord pour l\'anglais : contrôlez la qualité dans les autres langues.'},
+{n:'Diffit',by:'Diffit',url:'https://web.diffit.me',cat:'Différenciation',d:'Réécrit un texte ou un sujet à plusieurs niveaux de lecture, avec vocabulaire et questions associées.',needs:['adapter','creer'],sk:['ce','lex'],who:'prof',minAge:null,price:'freemium',level:1,langs:'all',eco:'google',data:null,acct:true,go:'Collez un article authentique et produisez deux versions (A2 et B1) pour une lecture différenciée.',watch:'Les « niveaux » suivent les grades américains : vérifiez la correspondance avec le CECRL.'},
+{n:'Brisk Teaching',by:'Brisk',url:'https://www.briskteaching.com',cat:'Extension navigateur',d:'Extension Chrome : feedback sur les productions écrites dans Google Docs, adaptation de pages web, création rapide de quiz.',needs:['ecrit','adapter','creer'],sk:['ee','ce'],who:'prof',minAge:null,price:'freemium',level:2,langs:'all',eco:'google',data:null,acct:false,go:'Ouvrez la rédaction d\'un élève dans Google Docs et demandez un feedback ciblé sur les temps du passé.',watch:'Relisez chaque feedback avant de le transmettre à l\'élève.'},
+{n:'Eduaide',by:'Eduaide.ai',url:'https://www.eduaide.ai',cat:'Boîte à outils enseignant',d:'Générateur de ressources pédagogiques et de plans de cours, avec de nombreux formats d\'activités.',needs:['planif','creer'],sk:['ce','ee','lex'],who:'prof',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'Générez un plan de leçon autour d\'une tâche communicative, puis déclinez-le en trois activités.',watch:'Interface en anglais.'},
+{n:'Curipod',by:'Curipod',url:'https://curipod.com',cat:'Leçons interactives',d:'Crée en quelques secondes une leçon interactive (sondages, nuages de mots, questions ouvertes) que les élèves rejoignent avec un code.',needs:['creer','jeu'],sk:['ee','lex','io','cult'],who:'both',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:false,go:'Créez une leçon d\'introduction à un thème culturel avec un nuage de mots et deux questions ouvertes.',watch:'Gardez la main sur les questions générées avant la séance.'},
+{n:'to-teach.ai',by:'to-teach (Allemagne)',url:'https://to-teach.ai',cat:'Fiches d\'exercices',d:'Génère des fiches de travail mises en page et exportables, avec un fort souci de conformité au RGPD.',needs:['creer','adapter'],sk:['ce','ee','lex'],who:'prof',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:'ue',acct:true,go:'Créez une fiche de lecture avec texte, glossaire et questions, puis exportez-la en PDF.',watch:'Interface principalement en allemand et en anglais.'},
+{n:'fobizz',by:'fobizz (Allemagne)',url:'https://fobizz.com',cat:'Plateforme scolaire',d:'Outils d\'IA pour l\'école hébergés dans l\'UE, dont des espaces de discussion IA que les élèves utilisent sans créer de compte.',needs:['oral','ecrit','creer'],sk:['ee','io','ce'],who:'both',minAge:null,price:'payant',level:2,langs:'all',eco:null,data:'ue',acct:false,go:'Ouvrez à la classe un chat « serveur de café à Madrid » pour un jeu de rôle écrit en espagnol.',watch:'Interface surtout en allemand ; licence payante pour l\'établissement.'},
+{n:'Gliglish',by:'Gliglish',url:'https://gliglish.com',cat:'Conversation orale',d:'Les élèves parlent à voix haute avec une IA dans des jeux de rôle et reçoivent des corrections.',needs:['oral'],sk:['eo','io','co'],who:'eleves',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'Donnez un scénario précis (réserver une chambre d\'hôtel) et demandez une capture de la correction finale.',watch:'Version gratuite limitée en minutes ; nécessite un micro et un compte.'},
+{n:'Praktika',by:'Praktika',url:'https://praktika.ai',cat:'Conversation orale',d:'Application avec des avatars tuteurs pour pratiquer l\'oral au quotidien.',needs:['oral'],sk:['eo','io','co'],who:'eleves',minAge:null,price:'freemium',level:1,langs:['anglais'],eco:null,data:null,acct:true,go:'Proposez-la en travail autonome : 10 minutes par jour sur un thème vu en classe.',watch:'Centré sur l\'anglais ; modèle payant après l\'essai.'},
+{n:'ELSA Speak',by:'ELSA',url:'https://elsaspeak.com',cat:'Prononciation',d:'Analyse la prononciation son par son et propose des exercices ciblés.',needs:['oral'],sk:['eo','co'],who:'eleves',minAge:null,price:'freemium',level:1,langs:['anglais'],eco:null,data:null,acct:true,go:'Ciblez un son difficile pour vos élèves (th, schwa) pendant une semaine.',watch:'Anglais uniquement.'},
+{n:'Reading Progress / Reading Coach',by:'Microsoft',url:'https://www.microsoft.com/education',cat:'Lecture à voix haute',d:'Dans Teams, les élèves s\'enregistrent en lisant ; l\'outil mesure la fluence et repère les mots difficiles.',needs:['oral','adapter'],sk:['eo','ce','lex'],who:'eleves',minAge:null,price:'gratuit',level:2,langs:'all',eco:'ms',ecoReq:true,data:'ecole',acct:true,go:'Assignez un court texte à lire à voix haute et suivez les mots mal prononcés de la classe.',watch:'Nécessite Teams avec comptes scolaires.'},
+{n:'LanguageTool',by:'LanguageTool (Allemagne)',url:'https://languagetool.org',cat:'Correction écrite',d:'Correcteur grammatical et stylistique multilingue, utile aux élèves pour se relire et aux enseignants pour repérer les erreurs.',needs:['ecrit'],sk:['ee','lex'],who:'both',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:'ue',acct:false,go:'Demandez aux élèves de justifier chaque correction acceptée dans une colonne « pourquoi ».',watch:'Encadrez l\'usage pour éviter la correction automatique sans réflexion.'},
+{n:'DeepL Write',by:'DeepL (Allemagne)',url:'https://www.deepl.com/write',cat:'Reformulation',d:'Reformule et améliore un texte écrit en proposant des alternatives de style.',needs:['ecrit'],sk:['ee','lex'],who:'both',minAge:null,price:'freemium',level:1,langs:['anglais','allemand','espagnol','italien'],eco:null,data:'ue',acct:false,go:'Comparez en classe la version d\'un élève et la version reformulée : qu\'est-ce qui a changé et pourquoi ?',watch:'Langues prises en charge limitées : vérifiez la vôtre.'},
+{n:'Grammarly',by:'Grammarly',url:'https://www.grammarly.com',cat:'Correction écrite',d:'Correcteur et assistant d\'écriture très complet, pour l\'anglais.',needs:['ecrit'],sk:['ee','lex'],who:'both',minAge:13,price:'freemium',level:1,langs:['anglais'],eco:null,data:null,acct:true,go:'Utilisez-le en fin de rédaction, après une première relecture sans aide.',watch:'Anglais uniquement.'},
+{n:'ElevenLabs',by:'ElevenLabs',url:'https://elevenlabs.io',cat:'Synthèse vocale',d:'Transforme vos textes en audio naturel, avec des voix et accents variés, pour créer vos propres documents de compréhension à l\'audition.',needs:['media','creer'],sk:['co'],who:'prof',minAge:null,price:'freemium',level:2,langs:'all',eco:null,data:null,acct:true,go:'Enregistrez un dialogue à deux voix avec des accents différents (britannique et américain, flamand et néerlandais…).',watch:'Quota gratuit limité ; mentionnez aux élèves que la voix est synthétique.'},
+{n:'Canva (Magic Studio)',by:'Canva',url:'https://www.canva.com/education',cat:'Visuels et présentations',d:'Affiches, présentations et vidéos courtes avec génération de texte et d\'images ; gratuit pour les enseignants via Canva Éducation.',needs:['media','creer'],sk:['ce','ee','cult'],who:'both',minAge:null,price:'gratuit',level:1,langs:'all',eco:null,data:null,acct:true,go:'Faites créer aux élèves une affiche de voyage pour une ville du pays cible, texte rédigé par eux.',watch:'Vérification d\'éligibilité enseignant pour l\'accès gratuit.'},
+{n:'Synthesia',by:'Synthesia',url:'https://www.synthesia.io',cat:'Vidéo avec avatar',d:'Crée des vidéos où un avatar parle votre texte dans de nombreuses langues.',needs:['media'],sk:['co','cult'],who:'prof',minAge:null,price:'payant',level:2,langs:'all',eco:null,data:'ue',acct:true,go:'Produisez une consigne vidéo de 60 secondes en langue cible pour lancer une tâche.',watch:'Offre gratuite très limitée ; signalez que la vidéo est générée par IA.'},
+{n:'Suno',by:'Suno',url:'https://suno.com',cat:'Chansons',d:'Génère une chanson complète à partir de paroles : idéal pour mémoriser vocabulaire et structures.',needs:['media','jeu'],sk:['co','lex'],who:'prof',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'Écrivez avec la classe des paroles sur les verbes irréguliers, puis générez la chanson.',watch:'Vérifiez la prononciation et les conditions d\'utilisation de la version gratuite.'},
+{n:'Wayground (ex-Quizizz)',by:'Wayground',url:'https://wayground.com',cat:'Quiz',d:'Génère des quiz à partir d\'un texte, d\'un PDF ou d\'une vidéo, en direct ou en devoir.',needs:['jeu','creer'],sk:['lex','ce','co'],who:'both',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:false,go:'Importez votre liste de vocabulaire et générez un quiz de révision à faire en devoir.',watch:'Relisez les questions générées (distracteurs parfois ambigus).'},
+{n:'Kahoot!',by:'Kahoot!',url:'https://kahoot.com',cat:'Quiz',d:'Quiz en direct très connus des élèves, avec génération de questions par IA.',needs:['jeu'],sk:['lex','ce','cult'],who:'both',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:false,go:'Générez un quiz culturel sur une fête du pays cible pour clôturer la séance.',watch:'Fonctions IA réservées à certaines offres.'},
+{n:'Quizlet',by:'Quizlet',url:'https://quizlet.com',cat:'Vocabulaire',d:'Listes de vocabulaire, cartes mémoire et jeux ; l\'IA transforme vos notes en cartes et exercices.',needs:['jeu','creer'],sk:['lex'],who:'both',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'Créez une liste par unité et laissez les élèves s\'entraîner en mode « Apprendre ».',watch:'Plusieurs fonctions avancées sont payantes.'},
+{n:'Language Reactor',by:'Language Reactor',url:'https://www.languagereactor.com',cat:'Compréhension audiovisuelle',d:'Extension qui affiche des sous-titres doubles et des traductions de mots sur YouTube et Netflix.',needs:['adapter','jeu'],sk:['co','lex','cult'],who:'eleves',minAge:null,price:'freemium',level:2,langs:'all',eco:null,data:null,acct:false,go:'Proposez une série en autonomie avec un carnet de 10 expressions à relever par épisode.',watch:'Extension Chrome ; certaines fonctions sont payantes.'},
+{n:'Edpuzzle',by:'Edpuzzle',url:'https://edpuzzle.com',cat:'Vidéo interactive',d:'Insère des questions dans une vidéo ; l\'IA peut les proposer automatiquement.',needs:['creer','jeu'],sk:['co','lex','cult'],who:'both',minAge:null,price:'freemium',level:1,langs:'all',eco:null,data:null,acct:true,go:'Ajoutez trois arrêts dans un reportage de 4 minutes pour vérifier la compréhension.',watch:'Nombre de vidéos limité en version gratuite.'}
+];
+
+const Q=[
+{id:'need',s:'Besoin',t:'De quoi avez-vous besoin ?',h:'Choisissez votre besoin principal.',type:'one',o:[
+ ['creer','Créer des exercices et des fiches','Textes à trous, questions de compréhension, dialogues'],
+ ['adapter','Adapter un texte ou différencier','Simplifier un document authentique, plusieurs niveaux'],
+ ['oral','Faire pratiquer l\'oral','Conversation, prononciation, lecture à voix haute'],
+ ['ecrit','Corriger et commenter l\'écrit','Feedback, relecture, révision des productions'],
+ ['media','Produire de l\'audio, de la vidéo, des images','Documents sonores, visuels, chansons'],
+ ['jeu','Réviser en jouant','Quiz, vocabulaire, activités ludiques'],
+ ['planif','Planifier une séquence ou une leçon','Objectifs, étapes, grilles d\'évaluation']]},
+{id:'sk',s:'Compét.',t:'Quelles compétences visez-vous ?',h:'Plusieurs choix possibles. Facultatif.',type:'many',o:[
+ ['co','Compréhension à l\'audition',''],['ce','Compréhension à la lecture',''],['eo','Expression orale',''],['ee','Expression écrite',''],['io','Interaction orale',''],['lex','Vocabulaire et grammaire',''],['cult','Culture et interculturel','']]},
+{id:'who',s:'Qui',t:'Qui va utiliser l\'outil ?',h:'Cela change les règles d\'âge et de comptes.',type:'one',o:[
+ ['prof','Moi seul·e','Pour préparer ou corriger'],['classe','Mes élèves, en classe avec moi','Activité guidée, souvent projetée'],['auto','Mes élèves, en autonomie','À la maison ou en travail individuel']]},
+{id:'age',s:'Public',t:'Quel est votre public ?',h:'',type:'one',o:[
+ ['p','Primaire','Moins de 12 ans'],['s1','Secondaire, 12 à 15 ans',''],['s2','Secondaire, 15 à 18 ans',''],['ad','Adultes ou enseignement supérieur','']]},
+{id:'lang',s:'Langue',t:'Quelle langue enseignez-vous ?',h:'',type:'one',o:[
+ ['anglais','Anglais',''],['neerlandais','Néerlandais',''],['allemand','Allemand',''],['espagnol','Espagnol',''],['italien','Italien',''],['autre','Une autre langue','']]},
+{id:'budget',s:'Budget',t:'Quel est votre budget ?',h:'',type:'one',o:[
+ ['gratuit','Gratuit uniquement',''],['freemium','Une version gratuite limitée me convient',''],['payant','Payant possible','Licence personnelle ou d\'établissement']]},
+{id:'level',s:'Aisance',t:'Comment vous sentez-vous avec le numérique ?',h:'',type:'one',o:[
+ ['1','Je débute','Je veux un outil simple, prêt à l\'emploi'],['2','Je suis à l\'aise','Je teste volontiers de nouveaux outils'],['3','Je suis avancé·e','Les réglages ne me font pas peur']]},
+{id:'eco',s:'Environ.',t:'Quel environnement utilise votre école ?',h:'',type:'one',o:[
+ ['ms','Microsoft 365 / Teams',''],['google','Google Workspace / Classroom',''],['none','Aucun en particulier','']]},
+{id:'data',s:'Données',t:'Quelle importance pour la protection des données ?',h:'RGPD, comptes élèves, hébergement.',type:'one',o:[
+ ['max','Priorité absolue','Pas de compte élève, hébergement européen de préférence'],['mid','Importante mais flexible',''],['low','Pas un critère décisif','']]}
+];
+const NEED={creer:'créer des exercices',adapter:'adapter et différencier',oral:'la pratique orale',ecrit:'le travail sur l\'écrit',media:'produire des médias',jeu:'réviser en jouant',planif:'planifier'};
+const SK={co:'compréhension à l\'audition',ce:'compréhension à la lecture',eo:'expression orale',ee:'expression écrite',io:'interaction orale',lex:'vocabulaire et grammaire',cult:'culture'};
+const AGE={p:8,s1:12,s2:15,ad:18};
+const PRICE={gratuit:'Gratuit',freemium:'Gratuit limité',payant:'Payant'};
+const ECO={ms:'Microsoft 365',google:'Google Workspace'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let st={step:0,a:{sk:[]}};
+
+function score(t,a){
+  const why=[],warn=[];let s=0;
+  const stu=a.who!=='prof';
+  if(t.langs!=='all'&&!t.langs.includes(a.lang))return null;
+  if(a.budget==='gratuit'&&t.price==='payant')return null;
+  if(t.ecoReq&&t.eco!==a.eco)return null;
+  const i=t.needs.indexOf(a.need);
+  if(i<0)return null;
+  if(i===0){s+=45;why.push('Spécialisé pour '+NEED[a.need])}else{s+=32;why.push('Couvre bien '+NEED[a.need])}
+  if(a.who==='auto'&&t.who==='prof')return null;
+  if(a.who==='classe'&&t.who==='prof'){s-=10;warn.push('Outil pensé pour l\'enseignant : utilisez-le en projection.')}
+  if(a.who==='prof'&&t.who==='eleves'){s-=20;warn.push('Conçu pour être utilisé par les élèves.')}
+  if(stu&&t.who!=='prof')why.push(t.who==='eleves'?'Conçu pour être utilisé par les élèves':'Utilisable par vous et vos élèves');
+  if(stu&&t.minAge&&t.minAge>AGE[a.age]){
+    if(a.who==='auto')return null;
+    s-=12;warn.push('Âge minimum '+t.minAge+' ans : seul·e l\'enseignant·e manipule l\'outil.')}
+  const k=(a.sk||[]).filter(x=>t.sk.includes(x));
+  if(k.length){s+=Math.min(k.length,3)*5;why.push('Travaille : '+k.map(x=>SK[x]).join(', '))}
+  const lv=+a.level,d=t.level-lv;
+  if(d>0){s-=12*d;warn.push('Prise en main un peu plus exigeante.')}else{s+=6;if(t.level===1)why.push('Prise en main rapide')}
+  if(t.price==='gratuit'){s+=4;why.push(t.eco?'Gratuit avec un compte scolaire':'Gratuit')}
+  else if(t.price==='freemium'&&a.budget==='gratuit')warn.push('La version gratuite est limitée.');
+  if(t.eco&&t.eco===a.eco){s+=10;why.push('S\'intègre à '+ECO[t.eco])}else if(t.eco&&a.eco!=='none')s-=4;
+  if(a.data==='max'){
+    if(t.data==='ue'){s+=12;why.push('Entreprise ou hébergement européen')}
+    if(t.data==='ecole'){s+=8;why.push('Fonctionne avec les comptes scolaires')}
+    if(stu&&t.acct){s-=12;warn.push('Demande un compte pour chaque élève.')}
+    if(stu&&!t.acct){s+=6;why.push('Les élèves participent sans compte')}
+  }else if(a.data==='mid'){if(t.data==='ue'||t.data==='ecole')s+=5;if(stu&&t.acct)s-=4}
+  if(a.lang==='autre'&&t.langs==='all')warn.push('Testez la qualité dans votre langue avant de l\'adopter.');
+  warn.push(t.watch);
+  return {t,pct:Math.max(8,Math.min(99,Math.round(s/80*100))),why,warn,s};
+}
+
+const app=document.getElementById('app');
+function answered(q){const v=st.a[q.id];return q.type==='many'?true:!!v}
+function stamps(){
+  document.getElementById('stamps').innerHTML=Q.map((q,i)=>{
+    const done=i<Q.length&&st.a[q.id]&&(q.type!=='many'||st.a[q.id].length);
+    const can=i<=st.step||Q.slice(0,i).every(answered);
+    return `<button class="st ${done?'done':''} ${i===st.step?'now':''}" data-go="${i}" ${can?'':'disabled'} title="${esc(q.s)}" aria-label="Étape ${i+1} : ${esc(q.t)}">${i+1}</button>`}).join('');
+}
+function render(){
+  stamps();
+  if(st.step>=Q.length)return results();
+  const q=Q[st.step],v=st.a[q.id],multi=q.type==='many';
+  app.innerHTML=`<div class="q">
+   <div class="qmeta"><span>Question ${st.step+1} sur ${Q.length}</span><span>${multi?'Choix multiples':''}</span></div>
+   <div class="bar"><i style="width:${(st.step/Q.length)*100}%"></i></div>
+   <h2 id="qt" tabindex="-1">${esc(q.t)}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:'<div style="height:24px"></div>'}
+   <div class="opts" role="group" aria-labelledby="qt">${q.o.map(([val,l,d])=>{
+     const on=multi?v.includes(val):v===val;
+     return `<button class="opt ${multi?'multi':''}" id="o-${q.id}-${val}" data-v="${val}" aria-pressed="${on}"><span class="tick"></span><span><b>${esc(l)}</b>${d?`<small>${esc(d)}</small>`:''}</span></button>`}).join('')}</div>
+   <div class="nav"><button class="btn" id="prev" ${st.step?'':'disabled'}>Précédent</button>
+   ${multi?`<button class="btn main" id="next">${v.length?'Continuer':'Passer cette question'}</button>`:(v?`<button class="btn main" id="next">Continuer</button>`:'')}</div></div>`;
+  const h=document.getElementById('qt');if(document.activeElement&&document.activeElement.closest('#app,#stamps'))h.focus({preventScroll:true});
+}
+function results(){
+  const a=st.a;
+  const r=TOOLS.map(t=>score(t,a)).filter(Boolean).sort((x,y)=>y.s-x.s);
+  const top=r.slice(0,3),more=r.slice(3,8);
+  const recap=Q.map((q,i)=>{const v=a[q.id];const lab=q.type==='many'?(v.length?v.map(x=>q.o.find(o=>o[0]===x)[1]).join(', '):'Non précisé'):q.o.find(o=>o[0]===v)[1];return `<div><span>${esc(q.s==='Compét.'?'Compétences':q.s==='Environ.'?'Environnement':q.s)}</span><button data-go="${i}">${esc(lab)}</button></div>`}).join('');
+  app.innerHTML=`<div class="wrap res">
+   <h2 id="qt" tabindex="-1">${top.length?(top.length>1?'Vos '+top.length+' outils recommandés':'Votre outil recommandé'):'Aucun outil ne correspond à tous vos critères'}</h2>
+   <p class="lead">${top.length?`Pour ${esc(NEED[a.need])}, en ${esc(a.lang==='autre'?'langue étrangère':a.lang==='neerlandais'?'néerlandais':a.lang)}. Le pourcentage indique l'adéquation avec vos réponses, pas la qualité absolue de l'outil.`:''}</p>
+   ${top.length?`<div class="cards">${top.map((x,i)=>`<article class="card ${i?'':'first'}">
+     <div><h3>${esc(x.t.n)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.t.by)}</div></div>
+     <div class="chips"><span class="chip">${esc(x.t.cat)}</span><span class="chip">${PRICE[x.t.price]}</span>${x.t.data==='ue'?'<span class="chip">Europe</span>':''}</div>
+     <div class="meter" aria-label="Adéquation ${x.pct} %"><span><i style="width:${x.pct}%"></i></span>${x.pct} %</div>
+     <p>${esc(x.t.d)}</p>
+     <div><h4>Pourquoi cet outil</h4><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+     <div class="go"><h4>Pour démarrer</h4><p>${esc(x.t.go)}</p></div>
+     <div><h4>Points d'attention</h4><ul class="warn">${x.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+     <a class="visit" href="${esc(x.t.url)}" target="_blank" rel="noopener">Ouvrir ${esc(x.t.n)} ↗</a></article>`).join('')}</div>`
+   :`<div class="empty"><p>Essayez d'assouplir un critère : le budget, l'usage en autonomie par les élèves ou la langue. Cliquez sur une réponse ci-dessous pour la modifier.</p></div>`}
+   ${more.length?`<div class="more"><h3>À explorer aussi</h3>${more.map(x=>`<div class="mrow"><div><b><a href="${esc(x.t.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(x.t.n)}</a></b><small>${esc(x.t.cat)} · ${PRICE[x.t.price]}</small></div><div class="meter"><span><i style="width:${x.pct}%"></i></span></div><em>${x.pct} %</em></div>`).join('')}</div>`:''}
+   <div class="recap"><h3>Vos réponses</h3><div class="rl">${recap}</div>
+   <div class="nav"><button class="btn main" id="restart">Recommencer</button><button class="btn" id="copy">Copier la synthèse</button></div></div>
+   <p class="note">Recommandations indicatives établies à partir d'un catalogue de ${TOOLS.length} outils. Vérifiez toujours les conditions d'utilisation, les limites d'âge et la politique de votre établissement avant d'utiliser un outil avec des élèves.</p></div>`;
+  app.dataset.copy=top.length?('Outils d\'IA recommandés — '+NEED[a.need]+'\n\n'+top.map(x=>`${x.t.n} (${x.pct} %) — ${x.t.url}\nPourquoi : ${x.why.join(' ; ')}\nPour démarrer : ${x.t.go}\nAttention : ${x.warn.join(' ')}`).join('\n\n')):'';
+  document.getElementById('qt').focus({preventScroll:true});
+}
+function go(i){st.step=i;render();window.scrollTo({top:0,behavior:'smooth'})}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g&&!g.disabled){go(+g.dataset.go);return}
+  const o=e.target.closest('.opt');
+  if(o){const q=Q[st.step];
+    if(q.type==='many'){const L=st.a[q.id];const k=L.indexOf(o.dataset.v);k<0?L.push(o.dataset.v):L.splice(k,1);render()}
+    else{st.a[q.id]=o.dataset.v;render();setTimeout(()=>go(st.step+1),220)}
+    return}
+  if(e.target.id==='prev')go(st.step-1);
+  if(e.target.id==='next')go(st.step+1);
+  if(e.target.id==='restart'){st={step:0,a:{sk:[]}};go(0)}
+  if(e.target.id==='copy'){const b=e.target,txt=app.dataset.copy||'';
+    const ok=()=>{b.textContent='Copié';setTimeout(()=>b.textContent='Copier la synthèse',1800)};
+    try{navigator.clipboard.writeText(txt).then(ok,()=>{b.textContent='Copie impossible ici'})}catch(err){b.textContent='Copie impossible ici'}}
+});
+document.addEventListener('keydown',e=>{
+  if(st.step<Q.length&&(e.key==='Enter')&&e.target===document.body&&answered(Q[st.step]))go(st.step+1);
+});
+
+document.getElementById('catSum').textContent='Voir tout le catalogue ('+TOOLS.length+' outils)';
+const LN={anglais:'Anglais',allemand:'Allemand',espagnol:'Espagnol',italien:'Italien',neerlandais:'Néerlandais'};
+document.getElementById('catBody').innerHTML=TOOLS.map(t=>`<tr><td data-l="Outil"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.n)}</a></td><td data-l="Type">${esc(t.cat)}</td><td data-l="Pour">${t.who==='prof'?'Enseignant':t.who==='eleves'?'Élèves':'Les deux'}</td><td data-l="Prix">${PRICE[t.price]}</td><td data-l="Langues">${t.langs==='all'?'Multilingue':t.langs.map(l=>LN[l]).join(', ')}</td></tr>`).join('');
+
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banque de prompts langues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, pratique, pour des enseignants qui préparent vite
+   IDEA un fichier de fiches de recettes : la fiche « ma classe » en haut, des fiches-prompts rangées par onglets de couleur
+   PICTURE la fiche « ma classe » dans la bande cobalt, puis la grille de fiches qui se remplissent en direct
+   COLOUR blanc, cobalt #2346d8 en bande, bleu pâle pour les surfaces, corail #ff6b4a pour l'action, une couleur d'onglet par compétence
+   TYPE Figtree 800 titres, Figtree 400/600 texte
+   LAYOUT laptop : bande titre + réglages sur 4 colonnes, filtres, grille de cartes ; téléphone : tout en une colonne */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#11152a,#eef0fb);--mut:light-dark(#4a5170,#a9b0cf);--blue:light-dark(#2346d8,#1d3290);--soft:light-dark(#eef1ff,#171d36);--line:light-dark(#d3d9f2,#2c3458);--cor:#ff6b4a;--card:light-dark(#ffffff,#141a2e);--hl:light-dark(#fff1c2,#4a3d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top h1{font-size:clamp(32px,4.4vw,50px)}
+.top p{margin:10px 0 22px;max-width:62ch;color:#dfe5ff;font-size:17px}
+.cls{background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;box-shadow:0 10px 0 -4px rgba(0,0,0,.18)}
+.cls h2{grid-column:1/-1;font-size:18px}
+.fld label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+.fld textarea{font:inherit;font-size:15px;resize:vertical;min-height:90px}
+@media(max-width:820px){.cls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1>Banque de prompts pour les cours de langues</h1>
+    <p>Décrivez votre classe une fois : chaque prompt se complète automatiquement. Choisissez une fiche, ajustez-la, copiez-la et collez-la dans ChatGPT, Copilot, Gemini, Le Chat ou Claude.</p>
+    <form class="cls" id="cls" onsubmit="return false">
+      <h2>Ma classe</h2>
+      <div class="fld"><label for="g-langue">Langue enseignée</label><input id="g-langue" list="langs" value="anglais"><datalist id="langs"><option value="anglais"><option value="néerlandais"><option value="allemand"><option value="espagnol"><option value="italien"></datalist></div>
+      <div class="fld"><label for="g-niveau">Niveau CECRL</label><select id="g-niveau"><option>A1</option><option>A1+</option><option selected>A2</option><option>A2+</option><option>B1</option><option>B1+</option><option>B2</option><option>C1</option></select></div>
+      <div class="fld"><label for="g-public">Public</label><input id="g-public" value="élèves de 13-14 ans (2e secondaire)"></div>
+      <div class="fld"><label for="g-theme">Thème de l'unité</label><input id="g-theme" value="la nourriture et les habitudes alimentaires"></div>
+    </form>
+  </div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;gap:8px;align-items:center}
+.tab i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--mut))}
+.tab small{color:var(--mut);font-weight:500}
+.tab[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.search{flex:1 1 220px;max-width:320px}
+.search input{width:100%;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pc{text-align:left;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:18px;display:flex;flex-direction:column;gap:8px;border-top:8px solid var(--c);transition:transform .15s,border-color .15s}
+.pc:hover{transform:translateY(-2px);border-color:var(--c);border-top-color:var(--c)}
+.pc .k{font-size:13px;font-weight:600;color:var(--mut)}
+.pc h3{font-size:20px;line-height:1.2}
+.pc p{margin:0;color:var(--mut);font-size:15px}
+.pc .use{margin-top:auto;font-weight:600;color:var(--ink);padding-top:6px}
+.none{border:2px dashed var(--line);border-radius:16px;padding:22px;color:var(--mut)}
+</style>
+<main class="band">
+  <div class="wrap">
+    <div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Filtrer par compétence"></div>
+    <div class="search"><input id="q" type="search" placeholder="Rechercher : dialogue, QCM, feedback…" aria-label="Rechercher un prompt"></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+.tips{background:var(--soft)}
+.tips .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px}
+.tips h2{font-size:28px;margin-bottom:12px}
+.tips ul{margin:0;padding-left:20px}.tips li{margin:6px 0}
+.rel{display:grid;gap:8px}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;font-size:15px}
+.mini{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;min-height:40px;white-space:nowrap}
+@media(max-width:760px){.tips .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tips">
+  <div class="wrap cols">
+    <div>
+      <h2>Pour un résultat de qualité</h2>
+      <ul>
+        <li>Relisez toujours le résultat : l'IA peut se tromper sur un accord, un article ou une réponse du corrigé.</li>
+        <li>Ne collez jamais le nom d'un élève ni de données personnelles dans une IA.</li>
+        <li>Le premier résultat est un brouillon : demandez des ajustements avec les relances ci-contre.</li>
+        <li>Les textes générés sont fictifs ; pour des documents authentiques, partez d'une source réelle et utilisez les prompts « d'après un texte fourni ».</li>
+        <li>Pour la mise en page, demandez « présente-le en tableau » puis copiez-le dans Word ou Google Docs.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Relances utiles</h2>
+      <div class="rel" id="rel"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,14,30,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;z-index:10}
+.ov.open{display:flex}
+.md{background:var(--bg);border-radius:20px;width:min(1080px,100%);padding:24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;border-top:10px solid var(--c)}
+.md .hd{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.md h2{font-size:clamp(26px,3vw,34px)}
+.md .k{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.md .d{color:var(--mut);margin:8px 0 0}
+.x{border:2px solid var(--line);background:var(--card);border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1;flex:none}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .fld{margin:0}
+.glob{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.glob b{font-weight:600}
+.pv{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;white-space:pre-wrap;font-size:15px;line-height:1.55;max-height:60vh;overflow:auto}
+.pv mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px}
+.pv .gap{background:color-mix(in srgb,var(--cor) 18%,transparent);border-radius:4px;padding:0 2px;font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:11px 22px;font-weight:600;min-height:44px}
+.btn.main{background:var(--cor);border-color:var(--cor);color:#1a0b05}
+.msg{font-size:14px;color:var(--mut)}
+.tip{font-size:14px;color:var(--mut);border-left:4px solid var(--c);padding-left:10px;margin:0}
+#raw{position:absolute;left:-9999px;top:0;width:1px;height:1px}
+@media(max-width:760px){.md{grid-template-columns:minmax(0,1fr);padding:18px}.pv{max-height:none}}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="md" id="md"></div></div>
+<textarea id="raw" aria-hidden="true" tabindex="-1"></textarea>
+
+<script>
+{
+/* ================= BANQUE DE PROMPTS — ajoutez ou modifiez ici =================
+ Variables communes : {langue} {niveau} {public} {theme}
+ f : champs propres au prompt [clé, libellé, exemple]. Une variable vide reste entre crochets dans le texte copié. */
+const CATS={gram:['Grammaire','#2346d8'],voc:['Vocabulaire','#e0632f'],co:['Audition','#0f8a8a'],ce:['Lecture','#7b4fd6'],eo:['Expression orale','#d23d6e'],ee:['Expression écrite','#c48a00'],ev:['Évaluation et différenciation','#4b5875']};
+const P=[
+{c:'gram',t:'Exercice progressif sur un point de grammaire',d:'De la reconnaissance à la production guidée, avec corrigé et erreurs fréquentes.',f:[['point','Point de grammaire','le present perfect'],['n','Nombre de phrases','15']],tip:'Si le résultat est trop facile, relancez : « Rends l\'étape 3 plus exigeante. »',p:`Tu es un professeur de {langue} expérimenté qui conçoit des exercices pour des {public}, niveau {niveau} du CECRL.
+
+Crée un exercice progressif sur ce point de grammaire : {point}.
+
+Contraintes :
+- {n} phrases en {langue}, toutes liées au thème « {theme} » et proches du quotidien de ce public.
+- Trois étapes de difficulté croissante :
+  1) Reconnaissance : choisir la bonne forme parmi deux propositions.
+  2) Transformation : mettre l'élément entre parenthèses à la bonne forme.
+  3) Production guidée : compléter librement le début de phrase en utilisant le point travaillé.
+- Vocabulaire limité au niveau {niveau}. Aux étapes 1 et 2, une seule réponse correcte possible : vérifie chaque phrase.
+- Consignes en français, courtes et claires, avec un exemple résolu par étape.
+
+Présente dans cet ordre :
+1. La fiche élève, prête à imprimer.
+2. Le corrigé complet (pour l'étape 3, des exemples de réponses acceptables).
+3. Trois erreurs fréquentes des élèves francophones sur ce point, chacune avec une explication simple.`},
+{c:'gram',t:'Découverte inductive d\'une règle',d:'Un court texte truffé d\'exemples et des questions qui amènent les élèves à formuler la règle eux-mêmes.',f:[['point','Point de grammaire','le comparatif et le superlatif']],p:`Tu es un didacticien des langues qui privilégie l'approche inductive.
+
+Pour des {public} qui apprennent le {langue} (niveau {niveau}), prépare une activité de découverte de la règle suivante : {point}.
+
+1. Rédige un texte authentique en apparence (message, article de blog ou dialogue) de 150 à 200 mots sur le thème « {theme} », contenant au moins 8 occurrences variées du point de grammaire. Mets ces occurrences en gras.
+2. Propose 4 à 6 questions d'observation en français qui guident les élèves vers la règle, de la plus concrète à la plus abstraite (ex. : « Que remarques-tu à la fin des mots en gras ? »).
+3. Fournis un tableau-règle à compléter par les élèves, avec des cases vides.
+4. Ajoute 6 phrases d'application immédiate.
+5. Donne enfin, pour l'enseignant, le tableau-règle complété et le corrigé.
+
+Ne donne jamais la règle avant l'étape 5.`},
+{c:'gram',t:'Chasse aux erreurs',d:'Des phrases à corriger, construites sur les erreurs typiques des francophones.',f:[['point','Point de grammaire ciblé','l\'ordre des mots dans la phrase'],['n','Nombre de phrases','12']],p:`Tu es un professeur de {langue} qui connaît bien les erreurs typiques des apprenants francophones.
+
+Crée un exercice de détection et de correction d'erreurs pour des {public} (niveau {niveau}) sur : {point}.
+
+- {n} phrases en {langue} sur le thème « {theme} ».
+- Environ un tiers des phrases sont correctes ; les autres contiennent UNE seule erreur liée au point travaillé, de préférence une erreur réellement commise par des francophones (influence du français).
+- Consigne élève : repérer si la phrase est correcte, sinon souligner l'erreur, la corriger et expliquer en quelques mots.
+
+Présente :
+1. La fiche élève (phrases numérotées, colonnes « Correct ? / Correction / Pourquoi »).
+2. Le corrigé, avec pour chaque erreur l'explication et la comparaison avec le français quand elle est éclairante.`},
+{c:'gram',t:'Fiche mémo illustrée par des exemples',d:'Une synthèse d\'une page : règle, exemples, contraste avec le français, pièges.',f:[['point','Point de grammaire','le passé composé avec hebben et zijn']],p:`Tu es un professeur de {langue} qui rédige des fiches de synthèse limpides pour des {public} (niveau {niveau}).
+
+Rédige une fiche mémo d'une page maximum sur : {point}.
+
+Structure :
+1. La règle en 2 à 4 phrases simples, en français.
+2. Un tableau de formation (formes, terminaisons ou structure).
+3. 6 exemples en {langue} sur le thème « {theme} », avec traduction en français.
+4. « Attention, ce n'est pas comme en français » : 2 ou 3 différences clés.
+5. Les exceptions ou pièges les plus courants à ce niveau (pas plus de 4).
+6. Un mini-test de 5 questions avec les réponses à l'envers en bas de page.
+
+Utilise un langage accessible à ce public, sans jargon grammatical inutile.`},
+{c:'gram',t:'Activité communicative en binôme',d:'Une tâche à fossé d\'information pour pratiquer un point de grammaire à l\'oral.',f:[['point','Point de grammaire','les questions au présent simple']],p:`Tu es un professeur de {langue} qui conçoit des activités communicatives.
+
+Crée une activité en binôme à fossé d'information (information gap) pour des {public}, niveau {niveau}, qui oblige à utiliser : {point}.
+
+- Contexte réaliste lié au thème « {theme} ».
+- Une fiche Élève A et une fiche Élève B : chacun possède des informations que l'autre n'a pas et doit les obtenir en posant des questions.
+- 8 à 10 informations à échanger par élève.
+- Une boîte « Outils » sur chaque fiche avec les structures de phrase utiles.
+- Une consigne en français pour l'enseignant : déroulement, durée (environ 15 minutes), prolongement possible.
+- Le corrigé (fiche complète) à la fin.`},
+
+{c:'voc',t:'Liste de vocabulaire thématique',d:'Un lexique structuré avec traductions, exemples et collocations.',f:[['n','Nombre de mots','25']],tip:'Pour le néerlandais ou l\'allemand, l\'article est demandé dans le tableau.',p:`Tu es un professeur de {langue} qui prépare le lexique d'une unité pour des {public}, niveau {niveau}.
+
+Établis une liste de {n} mots et expressions essentiels sur le thème « {theme} ».
+
+Présente un tableau avec les colonnes :
+- Mot ou expression en {langue} (avec l'article ou le genre pour les noms si la langue en a, et les formes irrégulières des verbes)
+- Nature (nom, verbe, adjectif, expression)
+- Traduction en français
+- Phrase d'exemple naturelle en {langue}, adaptée au niveau {niveau}
+- Collocation ou mot souvent associé
+
+Classe les mots par sous-thèmes. Choisis du vocabulaire réellement fréquent et utile pour communiquer, pas des mots rares. Signale par un astérisque les mots à connaître en priorité.`},
+{c:'voc',t:'Série d\'exercices de mémorisation',d:'Cinq exercices variés pour fixer une liste de mots.',f:[['mots','Liste de mots (facultatif)','']],p:`Tu es un professeur de {langue} qui conçoit des exercices de vocabulaire variés pour des {public}, niveau {niveau}.
+
+Vocabulaire à travailler : {mots}
+(Si aucune liste n'est fournie, choisis 15 mots courants du thème « {theme} ».)
+
+Crée 5 exercices de difficulté croissante :
+1. Associer chaque mot à son image décrite ou à sa traduction.
+2. Trouver l'intrus dans des séries de 4 mots, en justifiant.
+3. Compléter des phrases avec le bon mot (banque de mots fournie, avec 2 mots en trop).
+4. Définitions simples en {langue} : retrouver le mot.
+5. Utiliser 5 mots au choix dans un court message personnel.
+
+Consignes en français. Ajoute le corrigé complet à la fin, séparé de la fiche élève.`},
+{c:'voc',t:'Histoire qui réemploie les mots cibles',d:'Un court récit qui fait rencontrer chaque mot en contexte, avec activités.',f:[['mots','Liste de mots à intégrer','']],p:`Tu es un auteur de textes pédagogiques pour l'apprentissage du {langue}.
+
+Écris une histoire courte (200 à 250 mots) pour des {public}, niveau {niveau}, sur le thème « {theme} ».
+
+Elle doit intégrer naturellement tous ces mots : {mots}
+(Si la liste est vide, choisis 12 mots utiles du thème.)
+
+- Mets les mots cibles en gras.
+- Phrases simples, temps et structures adaptés au niveau {niveau}.
+- Une histoire avec un peu d'humour ou de suspense, et une fin qui fait réagir.
+
+Ensuite :
+1. 5 questions de compréhension.
+2. Un exercice où l'histoire est reprise avec les mots cibles remplacés par des blancs.
+3. Une question d'expression personnelle liée à l'histoire.
+4. Le corrigé.`},
+{c:'voc',t:'Cartes pour un jeu « Devine le mot »',d:'Des cartes à faire deviner sans prononcer les mots interdits.',f:[['n','Nombre de cartes','20']],p:`Tu es un professeur de {langue} qui anime des jeux de vocabulaire.
+
+Crée {n} cartes pour un jeu de type « Devine le mot » (Taboo) destiné à des {public}, niveau {niveau}, sur le thème « {theme} ».
+
+Pour chaque carte :
+- Le mot à faire deviner en {langue}.
+- 3 mots interdits (les plus évidents pour le faire deviner).
+- Une aide pour les élèves plus faibles : une phrase-amorce en {langue} pour commencer la définition.
+
+Présente les cartes dans un tableau facile à imprimer et à découper.
+Ajoute en français les règles du jeu en 5 lignes et 6 expressions utiles en {langue} pour définir un mot (« C'est quelque chose qui… »).`},
+{c:'voc',t:'Faux amis et pièges du thème',d:'Les mots qui trompent les francophones, avec exercices.',f:[],p:`Tu es un professeur de {langue} spécialiste des interférences avec le français.
+
+Pour des {public}, niveau {niveau}, relève 10 faux amis ou pièges lexicaux fréquents pour des francophones, en lien si possible avec le thème « {theme} » (sinon, les plus fréquents à ce niveau).
+
+Pour chacun : le mot en {langue}, son vrai sens, le mot français trompeur, la bonne traduction, une phrase d'exemple.
+
+Puis :
+1. Un exercice de 10 phrases où l'élève choisit le bon mot.
+2. Une astuce mnémotechnique pour les 3 pièges les plus courants.
+3. Le corrigé.
+
+Ne retiens que des faux amis réels et vérifiés.`},
+{c:'voc',t:'Collocations et expressions courantes',d:'Les combinaisons de mots naturelles que les élèves ne trouvent pas seuls.',f:[],p:`Tu es un professeur de {langue} attentif à la langue naturelle.
+
+Pour des {public} (niveau {niveau}), dresse une liste de 15 collocations et expressions idiomatiques fréquentes en lien avec le thème « {theme} » (ex. verbe + nom, adjectif + nom).
+
+Pour chacune : l'expression, son sens en français, un exemple en contexte, et l'erreur typique d'un francophone (traduction mot à mot) s'il y en a une.
+
+Ajoute :
+1. Un exercice d'association (début et fin de collocation).
+2. Un exercice de phrases à compléter.
+3. Un mini-dialogue réutilisant 6 expressions.
+4. Le corrigé.
+
+Choisis uniquement des expressions réellement employées par des locuteurs natifs aujourd'hui.`},
+
+{c:'co',t:'Dialogue à enregistrer pour l\'audition',d:'Un script naturel à faire lire par un collègue ou par une voix de synthèse, avec questionnaire.',f:[['duree','Durée visée','2 minutes'],['lieu','Situation','au marché']],tip:'Faites lire le script par une voix de synthèse (ElevenLabs, par exemple) ou par deux collègues.',p:`Tu es un auteur de documents sonores pour l'enseignement du {langue}.
+
+Écris le script d'un dialogue d'environ {duree} entre deux ou trois personnes, situation : {lieu}, thème « {theme} ». Public : {public}, niveau {niveau}.
+
+Le script doit sonner naturel à l'oral :
+- hésitations, reprises, interjections courantes, expressions de la langue parlée ;
+- rythme et structures adaptés au niveau {niveau} ;
+- prénoms et repères culturels d'un pays où l'on parle {langue}.
+
+Indique entre crochets les intentions de jeu (ton, pause, bruit de fond) pour l'enregistrement.
+
+Ajoute ensuite :
+1. Une activité de pré-écoute (anticiper le contenu, vocabulaire clé).
+2. Une tâche de 1re écoute globale (qui, où, quoi ?).
+3. 8 questions de 2e écoute détaillée (vrai/faux justifié, QCM, informations à relever).
+4. Une tâche de post-écoute à l'oral.
+5. Le corrigé.`},
+{c:'co',t:'Questionnaire sur un document audio ou vidéo existant',d:'Collez la transcription d\'une vidéo ou d\'un podcast : l\'IA construit l\'exploitation complète.',f:[['texte','Transcription du document','']],tip:'Sur YouTube, la transcription s\'affiche via « … › Afficher la transcription ».',p:`Tu es un professeur de {langue} qui exploite des documents authentiques en classe.
+
+Voici la transcription d'un document audio ou vidéo :
+"""
+{texte}
+"""
+
+Pour des {public}, niveau {niveau}, construis une fiche d'écoute en trois temps :
+1. Avant l'écoute : 2 activités pour activer le vocabulaire et formuler des hypothèses.
+2. Pendant l'écoute :
+   - 1re écoute : 3 questions globales.
+   - 2e écoute : 8 questions détaillées variées (QCM, vrai/faux à justifier, compléter un tableau, relever des chiffres ou des noms).
+   Indique pour chaque question le passage concerné (début, milieu, fin).
+3. Après l'écoute : une tâche de réaction personnelle à l'oral ou à l'écrit.
+
+Si le document est trop difficile pour le niveau {niveau}, signale les passages à couper ou à faire réécouter.
+Termine par le corrigé et une liste de 10 mots clés avec traduction.`},
+{c:'co',t:'Dictogloss',d:'Une dictée collaborative : les élèves reconstruisent le texte entendu.',f:[['point','Point de langue à fixer','les connecteurs de temps']],p:`Tu es un professeur de {langue} qui pratique le dictogloss.
+
+Rédige un texte de 80 à 120 mots en {langue} pour des {public} (niveau {niveau}), sur le thème « {theme} », qui contient de nombreuses occurrences de : {point}.
+
+Le texte doit être lu deux fois à vitesse normale : phrases complètes mais pas trop longues, contenu facile à retenir.
+
+Fournis ensuite :
+1. Les étapes de l'activité pour l'enseignant (écoute, prise de notes individuelle, reconstruction en groupe, comparaison).
+2. 8 mots clés à écrire au tableau avant la lecture.
+3. Une grille de comparaison pour les élèves (sens, grammaire, orthographe).
+4. 3 questions de réflexion sur le point de langue observé.`},
+{c:'co',t:'Série de messages du quotidien',d:'Annonces, messages vocaux, météo : des documents courts pour l\'écoute sélective.',f:[['n','Nombre de messages','6']],p:`Tu es un auteur de documents sonores pour l'enseignement du {langue}.
+
+Rédige {n} courts documents oraux du quotidien (20 à 40 secondes chacun) pour des {public}, niveau {niveau}, en lien avec le thème « {theme} » quand c'est possible : message vocal, annonce en gare ou dans un magasin, bulletin météo, publicité radio, consigne d'un animateur…
+
+Pour chaque document :
+- Le script à lire, avec le ton indiqué entre crochets.
+- Une tâche d'écoute sélective : relever 2 ou 3 informations précises (heure, prix, lieu, consigne).
+
+Ajoute une grille de réponses élève sous forme de tableau et le corrigé.
+Utilise des noms de lieux, monnaies et usages réalistes d'un pays où l'on parle {langue}.`},
+{c:'co',t:'Fiche d\'écoute en autonomie',d:'Un guide réutilisable pour que les élèves écoutent un podcast ou une série seuls.',f:[['support','Type de support','un podcast pour apprenants']],p:`Tu es un professeur de {langue} qui encourage l'écoute en autonomie.
+
+Crée une fiche réutilisable pour des {public}, niveau {niveau}, qui écoutent seuls {support}.
+
+La fiche contient :
+1. 5 stratégies d'écoute expliquées simplement en français (anticiper, repérer les mots transparents, accepter de ne pas tout comprendre…).
+2. Un tableau à remplir à chaque écoute : titre, sujet général, 5 informations comprises, 5 mots nouveaux avec hypothèse de sens, note de difficulté.
+3. Trois questions de réflexion sur sa propre écoute.
+4. Une liste de 8 types de ressources gratuites adaptées à ce niveau, décrites par type (sans inventer de titres ni de liens).`},
+
+{c:'ce',t:'Texte de lecture et questionnaire',d:'Un texte original au bon niveau, avec lecture globale, sélective et détaillée.',f:[['genre','Type de texte','un article de magazine pour adolescents'],['longueur','Longueur','250 mots']],p:`Tu es un auteur de manuels de {langue}.
+
+Rédige {genre} d'environ {longueur} en {langue} pour des {public}, niveau {niveau}, sur le thème « {theme} ».
+
+- Contenu intéressant et crédible pour ce public, avec un ancrage culturel dans un pays où l'on parle {langue}.
+- Vocabulaire et structures du niveau {niveau} ; au maximum 5 mots plus difficiles, expliqués dans un petit glossaire.
+- Titre accrocheur et intertitres si c'est adapté au genre.
+
+Puis :
+1. Lecture globale : 2 questions (thème, intention de l'auteur).
+2. Lecture sélective : 5 informations à repérer.
+3. Lecture détaillée : 5 vrai/faux à justifier par une citation, 3 questions ouvertes, 1 question d'inférence.
+4. Vocabulaire : 5 mots à deviner grâce au contexte.
+5. Réaction personnelle : une question pour donner son avis.
+6. Le corrigé.`},
+{c:'ce',t:'Adapter un texte authentique au niveau',d:'Collez un article : l\'IA le simplifie sans perdre les informations essentielles.',f:[['texte','Texte authentique à adapter','']],p:`Tu es un professeur de {langue} expert en adaptation de documents.
+
+Voici un texte authentique :
+"""
+{texte}
+"""
+
+Adapte-le pour des {public}, niveau {niveau} :
+- Conserve toutes les informations essentielles et le ton du texte original.
+- Simplifie le vocabulaire et les structures jusqu'au niveau {niveau}, mais garde 5 à 8 mots authentiques utiles, en gras, expliqués dans un glossaire.
+- Raccourcis si nécessaire (indique la longueur finale).
+
+Présente :
+1. Le texte adapté.
+2. Le glossaire (mot, traduction, exemple).
+3. La liste des principales modifications effectuées, pour l'enseignant.
+4. 6 questions de compréhension avec corrigé.`},
+{c:'ce',t:'Questions sur un texte fourni',d:'Un questionnaire complet et varié à partir de n\'importe quel texte.',f:[['texte','Texte','']],p:`Tu es un professeur de {langue} qui conçoit des évaluations de lecture.
+
+Texte :
+"""
+{texte}
+"""
+
+Pour des {public}, niveau {niveau}, crée un questionnaire de compréhension :
+1. 4 QCM à 3 propositions (une seule correcte, distracteurs plausibles).
+2. 4 affirmations vrai/faux à justifier par une citation du texte.
+3. 3 questions ouvertes appelant une réponse courte.
+4. 2 questions d'inférence (ce que le texte suggère sans le dire).
+5. 1 question de réaction personnelle.
+
+Indique le nombre de points par question (total sur 20) et rédige les consignes dans la langue qui convient au niveau : en français jusqu'à A2, en {langue} à partir de B1.
+Fournis un corrigé détaillé avec les réponses acceptables.`},
+{c:'ce',t:'Lecture différenciée à trois niveaux',d:'Le même contenu en trois versions, pour que toute la classe lise le même sujet.',f:[['texte','Texte de départ (facultatif)','']],p:`Tu es un professeur de {langue} qui pratique la différenciation.
+
+Texte de départ : {texte}
+(Si aucun texte n'est fourni, rédige un texte informatif sur le thème « {theme} ».)
+
+Pour des {public}, produis trois versions du même contenu :
+- Version 1 : un niveau sous {niveau}, phrases courtes, glossaire illustré par des descriptions.
+- Version 2 : niveau {niveau}.
+- Version 3 : un niveau au-dessus de {niveau}, plus riche et plus nuancée.
+
+Les trois versions transmettent les mêmes informations clés, pour permettre une mise en commun.
+Ajoute 5 questions communes aux trois versions et 2 questions supplémentaires pour la version 3. Termine par le corrigé.`},
+{c:'ce',t:'Documents de la vie quotidienne',d:'Menus, annonces, courriels, horaires : des écrits courts et une tâche concrète.',f:[['tache','Tâche finale','choisir un restaurant pour un groupe d\'amis']],p:`Tu es un professeur de {langue} qui travaille par tâches.
+
+Crée un dossier de 4 ou 5 documents courts de la vie quotidienne en {langue} (menu, petite annonce, courriel, horaire, publication sur un réseau social…) pour des {public}, niveau {niveau}, sur le thème « {theme} ».
+
+Les documents doivent paraître réalistes (prix, adresses et usages d'un pays où l'on parle {langue}) tout en étant fictifs.
+
+La tâche des élèves : {tache}. Pour y parvenir, ils doivent croiser des informations de plusieurs documents.
+
+Fournis :
+1. Les documents, mis en forme simplement.
+2. La consigne de la tâche en français.
+3. Un tableau d'aide pour relever les informations.
+4. La solution attendue et sa justification.`},
+
+{c:'eo',t:'Jeu de rôle avec cartes A et B',d:'Deux rôles, des informations secrètes et un objectif à atteindre ensemble.',f:[['situation','Situation','réserver une table au restaurant par téléphone']],p:`Tu es un professeur de {langue} qui conçoit des jeux de rôle.
+
+Crée un jeu de rôle pour des {public}, niveau {niveau}. Situation : {situation}.
+
+- Carte A et carte B : contexte, rôle, objectif, 3 ou 4 informations secrètes, une complication à introduire en cours de conversation.
+- Sur chaque carte, une boîte « Phrases utiles » en {langue} (8 à 10 expressions adaptées au niveau).
+- Consignes en français pour l'enseignant : préparation (5 minutes), déroulement, variante plus facile, variante plus difficile.
+- Un exemple de dialogue réussi, pour l'enseignant uniquement.
+- Une mini-grille d'observation (3 critères) pour l'évaluation par les pairs.`},
+{c:'eo',t:'Préparer une présentation orale',d:'Un canevas, des expressions utiles et une grille, pour un exposé structuré.',f:[['duree','Durée de la présentation','2 minutes'],['sujet','Sujet','présenter un plat typique de ma famille']],p:`Tu es un professeur de {langue} qui accompagne les élèves dans leurs présentations orales.
+
+Pour des {public}, niveau {niveau}, prépare le matériel d'une présentation de {duree} sur : {sujet}.
+
+1. Un canevas en 4 parties (introduction, deux ou trois parties, conclusion) avec des questions-guides en français.
+2. Une banque de 20 expressions en {langue} classées par fonction : introduire, structurer, donner un exemple, donner son avis, conclure, interagir avec le public.
+3. Un exemple de présentation modèle, au niveau {niveau}, à la durée demandée.
+4. 5 conseils pour parler sans lire ses notes.
+5. Une grille d'évaluation à 4 critères (contenu, organisation, langue, prononciation et aisance), avec des descripteurs simples.`},
+{c:'eo',t:'Débat structuré',d:'Une question qui divise, des arguments et les expressions pour débattre.',f:[['question','Question du débat (facultatif)','']],p:`Tu es un professeur de {langue} qui organise des débats en classe.
+
+Question de débat : {question}
+(Si elle est vide, propose 3 questions de débat motivantes sur le thème « {theme} » et utilise la première.)
+
+Pour des {public}, niveau {niveau}, prépare :
+1. 5 arguments POUR et 5 arguments CONTRE, rédigés simplement en {langue}, chacun avec un exemple.
+2. Une banque d'expressions en {langue} pour : donner son avis, être d'accord, ne pas être d'accord, interrompre poliment, nuancer, conclure.
+3. Le déroulement en français : préparation en groupes, prises de parole, rôles (modérateur, chronométreur, observateur), durée totale de 30 minutes.
+4. Une fiche d'observation pour les élèves qui écoutent.`},
+{c:'eo',t:'Questions de conversation graduées',d:'Des questions pour un « speed-dating » linguistique ou un échauffement oral.',f:[['n','Nombre de questions','24']],p:`Tu es un professeur de {langue} qui veut faire parler toute la classe.
+
+Rédige {n} questions de conversation en {langue} sur le thème « {theme} » pour des {public}, niveau {niveau}.
+
+- Trois séries de difficulté croissante : questions fermées simples, questions ouvertes sur ses habitudes, questions qui demandent de justifier ou d'imaginer.
+- Questions personnelles mais non intrusives, adaptées à ce public.
+- Pour chaque série, 2 relances pour prolonger la conversation (« Pourquoi ? », « Et toi ? »…) en {langue}.
+
+Ajoute en français une proposition de format « speed-dating » en 3 lignes et une version imprimable en cartes.`},
+{c:'eo',t:'L\'IA comme partenaire de conversation',d:'Un prompt à utiliser vous-même ou par des élèves autorisés, pour s\'entraîner à l\'oral ou à l\'écrit avec l\'IA.',f:[['role','Rôle joué par l\'IA','un serveur dans un café']],tip:'Vérifiez les conditions d\'âge de l\'outil avant de faire utiliser ce prompt par vos élèves.',p:`Joue le rôle de {role} dans une conversation en {langue} avec un apprenant de niveau {niveau} du CECRL ({public}). Thème : « {theme} ».
+
+Règles :
+- Parle uniquement en {langue}, avec des phrases courtes et le vocabulaire du niveau {niveau}.
+- Une seule question ou réplique à la fois, puis attends ma réponse.
+- Si je fais une erreur, reformule correctement ma phrase dans ta réponse, sans faire de leçon.
+- Si je ne comprends pas, reformule plus simplement.
+- Après 10 échanges, ou quand j'écris « STOP », sors de ton rôle et donne-moi en français : 3 points forts, 3 erreurs à corriger avec la forme correcte, et 5 mots ou expressions utiles pour la prochaine fois.
+
+Commence la conversation.`},
+
+{c:'ee',t:'Tâche d\'écriture avec modèle et checklist',d:'Une consigne authentique, un texte modèle et une liste de vérification.',f:[['genre','Type d\'écrit','un courriel à une famille d\'accueil'],['longueur','Longueur attendue','120 mots']],p:`Tu es un professeur de {langue} qui conçoit des tâches d'écriture.
+
+Pour des {public}, niveau {niveau}, prépare une tâche : {genre} d'environ {longueur}, sur le thème « {theme} ».
+
+1. Une consigne en français, avec une situation réaliste, un destinataire et un but clairs.
+2. Un texte modèle en {langue} au niveau {niveau}, annoté : structure, formules d'ouverture et de clôture, connecteurs, temps verbaux.
+3. Une banque de 15 expressions utiles classées par fonction.
+4. Une checklist « Avant de rendre mon texte » de 8 points, que l'élève coche.
+5. Une grille d'évaluation sur 20 à 4 critères.`},
+{c:'ee',t:'Feedback sur une production d\'élève',d:'Un retour formatif clair qui fait progresser sans tout réécrire.',f:[['texte','Texte de l\'élève (anonymisé)',''],['criteres','Critères prioritaires','respect de la consigne, temps du passé, connecteurs']],tip:'Retirez le nom de l\'élève et toute information personnelle avant de coller le texte.',p:`Tu es un professeur de {langue} bienveillant et exigeant. Voici la production écrite anonymisée d'un élève ({public}, niveau visé {niveau}) :
+"""
+{texte}
+"""
+
+Donne un feedback formatif centré sur ces critères : {criteres}.
+
+Présente :
+1. 2 points forts précis, avec citation du texte.
+2. Les 3 axes de progrès prioritaires, chacun avec un exemple tiré du texte, la forme correcte et une explication simple en français.
+3. Les autres erreurs, regroupées par type (grammaire, vocabulaire, orthographe), sans les corriger : indique seulement la ligne et le type d'erreur, pour que l'élève se corrige lui-même.
+4. Un défi pour la réécriture.
+5. Pour l'enseignant uniquement : une estimation du niveau CECRL atteint, justifiée en 2 phrases.
+
+Ton encourageant, adressé directement à l'élève (tutoiement) pour les parties 1 à 4.`},
+{c:'ee',t:'Écriture guidée pas à pas',d:'Des étayages progressifs pour les élèves qui bloquent devant la page blanche.',f:[['genre','Type d\'écrit','un récit de vacances']],p:`Tu es un professeur de {langue} qui aide les élèves en difficulté à écrire.
+
+Pour des {public}, niveau {niveau}, crée un parcours d'écriture guidé pour {genre}, thème « {theme} ».
+
+1. Remue-méninges : une carte mentale à compléter (questions qui ? quoi ? où ? quand ? pourquoi ?).
+2. Banque de mots et d'expressions en {langue}.
+3. Plan en 3 ou 4 étapes avec, pour chacune, 2 débuts de phrase à compléter.
+4. Une liste de connecteurs classés (chronologie, cause, opposition, conclusion).
+5. Une version « défi » sans débuts de phrase, pour les élèves plus avancés.
+6. Un exemple de texte final réalisé avec ces outils.`},
+{c:'ee',t:'Atelier de réécriture',d:'Un texte maladroit à améliorer ensemble : connecteurs, précision, variété.',f:[],p:`Tu es un professeur de {langue} qui enseigne la révision de texte.
+
+Pour des {public}, niveau {niveau}, rédige en {langue} un texte de 100 à 150 mots sur le thème « {theme} », volontairement maladroit mais compréhensible : répétitions, phrases trop courtes, absence de connecteurs, vocabulaire pauvre, quelques erreurs typiques de francophones.
+
+Puis crée un atelier de réécriture en 4 étapes, avec une consigne en français pour chacune :
+1. Corriger les erreurs (indiquées par un numéro).
+2. Remplacer les répétitions (avec une banque de synonymes).
+3. Relier les phrases avec des connecteurs (liste fournie).
+4. Enrichir avec des adjectifs et des détails.
+
+Termine par une version améliorée possible du texte, pour l'enseignant.`},
+
+{c:'ev',t:'Grille d\'évaluation critériée',d:'Des critères et des descripteurs clairs pour une tâche donnée.',f:[['tache','Tâche évaluée','une présentation orale de 2 minutes sur ses habitudes alimentaires']],p:`Tu es un expert en évaluation des compétences en langues, en lien avec le CECRL.
+
+Crée une grille d'évaluation critériée pour la tâche suivante : {tache}. Public : {public}, langue : {langue}, niveau visé : {niveau}.
+
+- 4 ou 5 critères pertinents pour cette compétence (par exemple : réalisation de la tâche, cohérence, étendue du vocabulaire, correction grammaticale, prononciation ou orthographe).
+- 4 niveaux de maîtrise par critère, avec des descripteurs observables, rédigés en français et formulés positivement.
+- Une pondération sur 20.
+- Une version simplifiée en « Je peux… » pour l'auto-évaluation des élèves.
+
+Présente le tout sous forme de tableau.`},
+{c:'ev',t:'Test de fin d\'unité',d:'Une évaluation équilibrée sur le lexique, la grammaire et une compétence.',f:[['contenu','Contenus de l\'unité','vocabulaire de la nourriture, quantités, présent simple'],['duree','Durée','50 minutes']],p:`Tu es un professeur de {langue} qui rédige des évaluations fiables.
+
+Crée un test de fin d'unité de {duree} pour des {public}, niveau {niveau}, thème « {theme} ».
+Contenus évalués : {contenu}.
+
+Structure :
+1. Compréhension à la lecture : un court texte et 5 questions.
+2. Vocabulaire : 2 exercices variés.
+3. Grammaire : 2 exercices, du plus guidé au plus libre.
+4. Expression écrite : une tâche courte et authentique.
+
+Pour chaque partie : consigne claire, points, temps conseillé (total sur 50 points).
+Vérifie qu'aucune question n'est ambiguë et qu'une seule réponse est possible pour les questions fermées.
+Fournis le corrigé et des critères de correction pour l'expression écrite.`},
+{c:'ev',t:'Différencier une activité existante',d:'Une version soutien, une version standard et une version défi.',f:[['activite','Activité à différencier (collez-la)','']],p:`Tu es un professeur de {langue} spécialiste de la différenciation pédagogique.
+
+Voici une activité prévue pour des {public}, niveau {niveau} :
+"""
+{activite}
+"""
+
+Crée trois versions qui visent le même objectif d'apprentissage :
+1. Soutien : étayages (banque de mots, exemples, choix multiples, consignes découpées), pour les élèves en difficulté ou à besoins spécifiques (dyslexie : phrases courtes, mise en page aérée).
+2. Standard : l'activité telle quelle, avec des consignes clarifiées si besoin.
+3. Défi : plus de production libre, de nuance ou de complexité.
+
+Pour chaque version, indique en une phrase ce qui a été modifié et pourquoi.
+Ajoute une proposition de mise en commun qui réunit toute la classe.`},
+{c:'ev',t:'Auto-évaluation « Je peux… »',d:'Des descripteurs à la portée des élèves pour faire le point en fin d\'unité.',f:[],p:`Tu es un expert du CECRL et de l'évaluation formative.
+
+Pour des {public} qui apprennent le {langue}, niveau {niveau}, unité sur le thème « {theme} », rédige une fiche d'auto-évaluation :
+
+- 12 descripteurs « Je peux… » en français, répartis entre compréhension à l'audition, lecture, expression orale, interaction et expression écrite, concrets et liés au thème (ex. « Je peux commander un repas simple au restaurant »).
+- Pour chacun, une échelle à 3 niveaux (pas encore / avec de l'aide / seul·e) et un exemple de preuve que l'élève peut citer.
+- En bas : 3 questions de réflexion (ce que j'ai le mieux réussi, ce qui reste difficile, ce que je vais faire pour progresser).
+
+Les descripteurs doivent rester fidèles au niveau {niveau} du CECRL.`},
+{c:'ev',t:'Planifier une séquence complète',d:'Une unité de plusieurs leçons orientée vers une tâche finale.',f:[['n','Nombre de leçons','6'],['tache','Tâche finale','créer le menu d\'un restaurant et jouer la commande']],p:`Tu es un conseiller pédagogique en langues modernes qui conçoit des séquences selon l'approche actionnelle.
+
+Planifie une séquence de {n} leçons de 50 minutes pour des {public} qui apprennent le {langue}, niveau {niveau}, thème « {theme} ». Tâche finale : {tache}.
+
+Présente :
+1. Les objectifs de la séquence (compétences, lexique, grammaire, culture).
+2. Un tableau leçon par leçon : objectif, activités (avec durée), compétences travaillées, supports, évaluation formative.
+3. La tâche finale détaillée : consigne élève et critères d'évaluation.
+4. Les points de différenciation prévus.
+
+Veille à une progression logique : découverte, structuration, entraînement, production.`}
+];
+const REL=['Rends l\'exercice plus difficile en gardant le même objectif.','Simplifie les consignes et le vocabulaire d\'un niveau.','Vérifie chaque réponse du corrigé et signale toute ambiguïté.','Présente le tout sous forme de tableau à copier dans Word.','Ajoute 5 items supplémentaires pour les élèves rapides.','Rédige les consignes en {langue} plutôt qu\'en français.','Propose une version adaptée aux élèves dyslexiques.','Transforme cet exercice en quiz à choix multiples.'];
+
+const G=['langue','niveau','public','theme'];
+const LAB={langue:'Langue',niveau:'Niveau',public:'Public',theme:'Thème'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='all',cur=null,extra={};
+const BL=/^(point|contenu)$/; /* champs propres à une langue : laissés vides, l'exemple sert d'indication */
+const $=id=>document.getElementById(id);
+const gv=()=>Object.fromEntries(G.map(k=>[k,$('g-'+k).value.trim()]));
+try{const s=JSON.parse(localStorage.getItem('bp-classe')||'null');if(s)G.forEach(k=>{if(s[k])$('g-'+k).value=s[k]})}catch(e){}
+
+function fill(tpl,vals,labels,html){
+  return tpl.split(/(\{[a-z]+\})/).map(part=>{
+    const m=part.match(/^\{([a-z]+)\}$/);
+    if(!m)return html?esc(part):part;
+    const v=vals[m[1]],lab=labels[m[1]]||m[1];
+    if(v)return html?`<mark>${esc(v)}</mark>`:v;
+    return html?`<span class="gap">[${esc(lab.toLowerCase())}]</span>`:`[${lab.toLowerCase()}]`;
+  }).join('');
+}
+function tabs(){
+  const n=k=>k==='all'?P.length:P.filter(p=>p.c===k).length;
+  $('tabs').innerHTML=[['all',['Toutes','var(--ink)']],...Object.entries(CATS)].map(([k,[l,c]])=>`<button class="tab" data-cat="${k}" aria-pressed="${cat===k}" style="--c:${c}"><i></i>${l} <small>${n(k)}</small></button>`).join('');
+}
+function grid(){
+  const q=$('q').value.trim().toLowerCase();
+  const L=P.map((p,i)=>({...p,i})).filter(p=>(cat==='all'||p.c===cat)&&(!q||(p.t+' '+p.d+' '+p.p).toLowerCase().includes(q)));
+  $('grid').innerHTML=L.length?L.map(p=>`<button class="pc" data-i="${p.i}" style="--c:${CATS[p.c][1]}"><span class="k">${CATS[p.c][0]}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><span class="use">Utiliser ce prompt →</span></button>`).join(''):`<div class="none">Aucun prompt ne correspond à « ${esc(q)} ». Essayez un autre mot ou une autre compétence.</div>`;
+}
+function vals(){return {...gv(),...extra}}
+function labels(){const l={...LAB};(cur?.f||[]).forEach(([k,lab])=>l[k]=lab);return l}
+function preview(){$('pv').innerHTML=fill(cur.p,vals(),labels(),true)}
+function open(i){
+  cur=P[i];extra={};const g=gv();
+  const c=CATS[cur.c][1];
+  $('md').style.setProperty('--c',c);
+  $('md').innerHTML=`<div class="hd"><div><div class="k">${CATS[cur.c][0]}</div><h2 id="mt">${esc(cur.t)}</h2><p class="d">${esc(cur.d)}</p></div><button class="x" id="close" aria-label="Fermer">×</button></div>
+  <div class="side">
+    <div class="glob">${G.map(k=>`<div><b>${LAB[k]} :</b> ${g[k]?esc(g[k]):'<em>non renseigné</em>'}</div>`).join('')}<div style="margin-top:6px">Modifiables dans « Ma classe », en haut de la page.</div></div>
+    ${cur.f.map(([k,lab,ex])=>`<div class="fld"><label for="f-${k}">${esc(lab)}</label>${!ex?`<textarea id="f-${k}" data-k="${k}" placeholder="Collez ou tapez ici…"></textarea>`:BL.test(k)?`<input id="f-${k}" data-k="${k}" placeholder="ex. : ${esc(ex)}">`:`<input id="f-${k}" data-k="${k}" value="${esc(ex)}">`}</div>`).join('')}
+    ${cur.tip?`<p class="tip">${esc(cur.tip)}</p>`:''}
+    <p class="msg">Les passages surlignés en jaune viennent de vos réglages ; ceux entre crochets restent à compléter.</p>
+  </div>
+  <div><div class="pv" id="pv"></div><div class="act"><button class="btn main" id="copy">Copier le prompt</button><span class="msg" id="cmsg" role="status"></span></div></div>`;
+  cur.f.forEach(([k,,ex])=>{if(ex&&!BL.test(k))extra[k]=ex});
+  preview();$('ov').classList.add('open');document.body.style.overflow='hidden';$('close').focus();
+}
+function close(){$('ov').classList.remove('open');document.body.style.overflow='';cur=null}
+function copy(txt,btn,msgEl){
+  const done=()=>{const o=btn.textContent;btn.textContent='Copié ✓';if(msgEl)msgEl.textContent='Collez-le dans votre IA (Ctrl+V ou Cmd+V).';setTimeout(()=>{btn.textContent=o},1800)};
+  const fallback=()=>{const r=$('raw');r.value=txt;r.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    ok?done():(msgEl?msgEl.textContent='Copie bloquée par le navigateur : sélectionnez le texte et faites Ctrl+C.':btn.textContent='Copie bloquée')};
+  try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(e){fallback()}
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-cat]');if(t){cat=t.dataset.cat;tabs();grid();return}
+  const c=e.target.closest('.pc');if(c){open(+c.dataset.i);return}
+  if(e.target.id==='close'||e.target.id==='ov'){close();return}
+  if(e.target.id==='copy'){copy(fill(cur.p,vals(),labels(),false),e.target,$('cmsg'));return}
+  const r=e.target.closest('[data-rel]');if(r){copy(fill(REL[+r.dataset.rel],gv(),LAB,false),r,null)}
+});
+document.addEventListener('input',e=>{
+  if(e.target.dataset.k){extra[e.target.dataset.k]=e.target.value.trim();preview();return}
+  if(e.target.id==='q'){grid();return}
+  if(e.target.id&&e.target.id.startsWith('g-')){try{localStorage.setItem('bp-classe',JSON.stringify(gv()))}catch(err){}renderRel()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='g-niveau'){try{localStorage.setItem('bp-classe',JSON.stringify(gv()))}catch(err){}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+function renderRel(){$('rel').innerHTML=REL.map((r,i)=>`<div class="rl"><span>${esc(fill(r,gv(),LAB,false))}</span><button class="mini" data-rel="${i}">Copier</button></div>`).join('')}
+tabs();grid();renderRel();
+}
+</script>
+</body>
+</html>

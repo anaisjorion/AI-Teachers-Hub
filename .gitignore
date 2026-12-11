@@ -1,0 +1,25 @@
+# Dépendances et fichiers générés
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets : ne jamais enregistrer de clés dans l'historique
+.env
+.env.*
+!.env.example
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Journaux et fichiers système
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

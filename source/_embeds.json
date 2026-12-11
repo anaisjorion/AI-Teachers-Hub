@@ -1,0 +1,153 @@
+﻿[
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "15ZodjsubK-C7HEaONlBIjrvoUg5U5bksOzYXEklUziU",
+        "label":  "Google Gemini",
+        "file":  "gdocs/ai-tools__15ZodjsubK-C7HEaONlBIjrvoUg5U5bksOzYXEklUziU.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1S4s0wmJPbWxpPo7Kj8RhtSrrvRPc5dnlmQgPsxTe2rg",
+        "label":  "ChatGPT – OpenAI",
+        "file":  "gdocs/ai-tools__1S4s0wmJPbWxpPo7Kj8RhtSrrvRPc5dnlmQgPsxTe2rg.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "166oV2YkXtNleH-DQUh_0BjVGVNnm4f91cBxMv3hk2iE",
+        "label":  "Claude – Anthropic",
+        "file":  "gdocs/ai-tools__166oV2YkXtNleH-DQUh_0BjVGVNnm4f91cBxMv3hk2iE.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1ZknR7OFlhVM8DfDbnf9ZauQS3NNJfzzDGUx_uA9IsQU",
+        "label":  "Microsoft Copilot",
+        "file":  "gdocs/ai-tools__1ZknR7OFlhVM8DfDbnf9ZauQS3NNJfzzDGUx_uA9IsQU.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1J_4UNFcmuokYKyM0dajNw8WQVDf_W2-OBGjgSWIxhjY",
+        "label":  "Canva Education",
+        "file":  "gdocs/ai-tools__1J_4UNFcmuokYKyM0dajNw8WQVDf_W2-OBGjgSWIxhjY.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1rMZr7MPdbrRXOHO1Ydkl4tmlAesXiMsq_fMaSSdOFXY",
+        "label":  "Perplexity",
+        "file":  "gdocs/ai-tools__1rMZr7MPdbrRXOHO1Ydkl4tmlAesXiMsq_fMaSSdOFXY.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1xsakcK_84VlhX_Uc6BcSGQI5d1e4ygpAKgrQNMyUuYw",
+        "label":  "Tableau récapitulatif des IA",
+        "file":  "gdocs/ai-tools__1xsakcK_84VlhX_Uc6BcSGQI5d1e4ygpAKgrQNMyUuYw.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1GyPN2HupPj9FnW3tpvbcut0yDCXEmJyF69zv-W1WSHE",
+        "label":  "Wayground (formerly Quizizz)",
+        "file":  "gdocs/ai-tools__1GyPN2HupPj9FnW3tpvbcut0yDCXEmJyF69zv-W1WSHE.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1mXXwWKj2eXq92uo-iGSlhCIk6mTz0XrlymIOuwZOn9Q",
+        "label":  "MagicSchool AI",
+        "file":  "gdocs/ai-tools__1mXXwWKj2eXq92uo-iGSlhCIk6mTz0XrlymIOuwZOn9Q.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1VQppBkxOGXcTShp-_W95daZhvtiVrStJ8KEj0bbenwM",
+        "label":  "edio",
+        "file":  "gdocs/ai-tools__1VQppBkxOGXcTShp-_W95daZhvtiVrStJ8KEj0bbenwM.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1h5XwSUP6nQpPd-osjvF4SJ71GDawLFVfZkknOd6SKAI",
+        "label":  "Brisk Teaching",
+        "file":  "gdocs/ai-tools__1h5XwSUP6nQpPd-osjvF4SJ71GDawLFVfZkknOd6SKAI.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1H3uRxH5jCU3wF3n7PdxdwT_xJ-7wE7bC4jgoWAnNXaY",
+        "label":  "Eduaide",
+        "file":  "gdocs/ai-tools__1H3uRxH5jCU3wF3n7PdxdwT_xJ-7wE7bC4jgoWAnNXaY.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1Tt0BOjoumLY_zeXfgbnKcZVterfCqUE8KvUMSkY0kew",
+        "label":  "Diffit",
+        "file":  "gdocs/ai-tools__1Tt0BOjoumLY_zeXfgbnKcZVterfCqUE8KvUMSkY0kew.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools",
+        "kind":  "google-doc",
+        "id":  "1-yVwilWBekZ_jC8zop-7Ip4YmBC1X_00fs0NWpWqc2M",
+        "label":  "Twee",
+        "file":  "gdocs/ai-tools__1-yVwilWBekZ_jC8zop-7Ip4YmBC1X_00fs0NWpWqc2M.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    },
+    {
+        "page":  "ai-tools__quel-outil-choisir",
+        "kind":  "custom-embed",
+        "id":  "6aea34d3c0080b6_22",
+        "label":  "",
+        "file":  "embeds/ai-tools__quel-outil-choisir__6aea34d3c0080b6_22.html",
+        "chars":  37709
+    },
+    {
+        "page":  "prompt-library",
+        "kind":  "custom-embed",
+        "id":  "402a8d8b5b74adbc_0",
+        "label":  "",
+        "file":  "embeds/prompt-library__402a8d8b5b74adbc_0.html",
+        "chars":  48345
+    },
+    {
+        "page":  "prompt-library__audition",
+        "kind":  "google-doc",
+        "id":  "1F_qNGJeaHAKDx8MwEfoCpxcS68LMrv82KnxG2l0MMoU",
+        "label":  "Compréhension à l’audition pour les élèves",
+        "file":  "gdocs/prompt-library__audition__1F_qNGJeaHAKDx8MwEfoCpxcS68LMrv82KnxG2l0MMoU.md",
+        "chars":  0,
+        "status":  "error html : Exception lors de l\u0027appel de « DownloadString » avec « 1 » argument(s) : « Le serveur distant a retourné une erreur : (401) Non autorisé. »"
+    }
+]

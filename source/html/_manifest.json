@@ -1,0 +1,134 @@
+﻿[
+    {
+        "path":  "accueil",
+        "slug":  "accueil",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/accueil",
+        "bytes":  171304
+    },
+    {
+        "path":  "ai-essentials",
+        "slug":  "ai-essentials",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-essentials",
+        "bytes":  180409
+    },
+    {
+        "path":  "ai-essentials/comprendre-lintelligence-artificielle",
+        "slug":  "ai-essentials__comprendre-lintelligence-artificielle",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/comprendre-lintelligence-artificielle",
+        "bytes":  179589
+    },
+    {
+        "path":  "ai-essentials/découvrir-lia-générative",
+        "slug":  "ai-essentials__decouvrir-lia-generative",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/découvrir-lia-générative",
+        "bytes":  168781
+    },
+    {
+        "path":  "ai-essentials/le-vocabulaire-essentiel-de-lia",
+        "slug":  "ai-essentials__le-vocabulaire-essentiel-de-lia",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/le-vocabulaire-essentiel-de-lia",
+        "bytes":  165806
+    },
+    {
+        "path":  "ai-essentials/apprendre-à-rédiger-de-bons-prompts",
+        "slug":  "ai-essentials__apprendre-a-rediger-de-bons-prompts",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/apprendre-à-rédiger-de-bons-prompts",
+        "bytes":  165888
+    },
+    {
+        "path":  "ai-essentials/les-limites-et-les-risques-de-lia",
+        "slug":  "ai-essentials__les-limites-et-les-risques-de-lia",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/les-limites-et-les-risques-de-lia",
+        "bytes":  165637
+    },
+    {
+        "path":  "ai-essentials/utiliser-lia-de-manière-responsable",
+        "slug":  "ai-essentials__utiliser-lia-de-maniere-responsable",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/utiliser-lia-de-manière-responsable",
+        "bytes":  165734
+    },
+    {
+        "path":  "ai-essentials/lia-dans-lenseignement",
+        "slug":  "ai-essentials__lia-dans-lenseignement",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-essentials/lia-dans-lenseignement",
+        "bytes":  165605
+    },
+    {
+        "path":  "ai-tools",
+        "slug":  "ai-tools",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-tools",
+        "bytes":  203084
+    },
+    {
+        "path":  "ai-tools/quel-outil-choisir",
+        "slug":  "ai-tools__quel-outil-choisir",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-tools/quel-outil-choisir",
+        "bytes":  216964
+    },
+    {
+        "path":  "teaching-languages-with-ai",
+        "slug":  "teaching-languages-with-ai",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/teaching-languages-with-ai",
+        "bytes":  165499
+    },
+    {
+        "path":  "prompt-library",
+        "slug":  "prompt-library",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/prompt-library",
+        "bytes":  224090
+    },
+    {
+        "path":  "prompt-library/audition",
+        "slug":  "prompt-library__audition",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/prompt-library/audition",
+        "bytes":  168341
+    },
+    {
+        "path":  "language-corners",
+        "slug":  "language-corners",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/language-corners",
+        "bytes":  165411
+    },
+    {
+        "path":  "language-corners/english",
+        "slug":  "language-corners__english",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/language-corners/english",
+        "bytes":  165398
+    },
+    {
+        "path":  "language-corners/nederlands",
+        "slug":  "language-corners__nederlands",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/language-corners/nederlands",
+        "bytes":  165279
+    },
+    {
+        "path":  "language-corners/deutsch",
+        "slug":  "language-corners__deutsch",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/language-corners/deutsch",
+        "bytes":  165355
+    },
+    {
+        "path":  "language-corners/español",
+        "slug":  "language-corners__espanol",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/language-corners/español",
+        "bytes":  165394
+    },
+    {
+        "path":  "assessment-ai",
+        "slug":  "assessment-ai",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/assessment-ai",
+        "bytes":  165380
+    },
+    {
+        "path":  "share-connect",
+        "slug":  "share-connect",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/share-connect",
+        "bytes":  177253
+    },
+    {
+        "path":  "ai-ethics-safety",
+        "slug":  "ai-ethics-safety",
+        "url":  "https://sites.google.com/saintstanislas.be/aihub/ai-ethics-safety",
+        "bytes":  165375
+    }
+]
