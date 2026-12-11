@@ -103,4 +103,4 @@ L'entrée « Autres » de Google Sites n'est **pas** une page : Google la crée 
 3. ✅ Harnais : ce fichier, la référence et les tests
 4. ✅ Créer le site Next.js avec le même contenu
 5. ✅ Firebase : créer le projet et y ranger les prompts (projet `ai-hub-9b889`, Firestore en europe-west1)
-6. Lancer le site sur l'ordinateur et le comparer à l'original
+6. ✅ Lancer le site sur l'ordinateur et le comparer à l'original (rapport : `docs/comparaison-etape-6.md`)

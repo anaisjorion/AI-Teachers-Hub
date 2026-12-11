@@ -12,7 +12,12 @@
 
 - **Le menu se chevauchait** sur les écrans d'environ 1 280 à 1 440 px. Il mesure maintenant sa largeur réelle : il s'affiche en entier quand il tient, sinon il passe en bouton « Menu ».
 
-## Différences de présentation (texte inchangé) — à décider
+## Décision de la responsable
+
+Points 1 à 5 : rapprochés de l'original (photo du bandeau `public/images/bandeau.jpg`, copie identique vérifiée par empreinte SHA-256 ; polices Passion One et Righteous ; turquoise ; cartes en grille ; introduction d'AI Essentials dans le bandeau).
+Point 6 : on garde la colonne de texte plus étroite.
+
+## Différences de présentation relevées (texte inchangé)
 
 | # | Où | Original | Nouveau site |
 |---|---|---|---|

@@ -80,12 +80,13 @@ button { cursor: pointer; }
 }
 
 /* ---------- Bandeau de titre ---------- */
+/* Photo du bandeau du site d'origine (public/images/bandeau.jpg), avec un léger voile pour la lisibilité du texte. */
 .hero { position: relative; color: #fff; background:
-    radial-gradient(circle at 18% 30%, rgba(255, 255, 255, .16) 0 1.5px, transparent 2.5px) 0 0 / 46px 46px,
-    radial-gradient(circle at 70% 65%, rgba(159, 176, 255, .22) 0 1.5px, transparent 2.5px) 0 0 / 64px 64px,
-    linear-gradient(120deg, var(--navy) 0%, #15308f 55%, var(--blue) 100%);
+    linear-gradient(90deg, rgba(8, 20, 48, .55), rgba(8, 20, 48, .15)),
+    url('/images/bandeau.jpg') center / cover no-repeat,
+    var(--navy);
   padding-block: clamp(48px, 9vw, 110px); overflow: hidden; }
-.hero::after { content: ''; position: absolute; inset: auto -10% -60% 40%; height: 120%; background: radial-gradient(closest-side, rgba(255, 107, 74, .28), transparent); pointer-events: none; }
+.hero h1, .hero-intro { text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
 .hero h1 { position: relative; margin: 0; font-size: clamp(32px, 5.2vw, 60px); max-width: 22ch; }
 .hero h1 { font-family: var(--font-display), Arial, sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.05; }
 .hero-intro { position: relative; margin-top: 18px; max-width: 62ch; }
