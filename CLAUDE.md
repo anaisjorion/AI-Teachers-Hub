@@ -60,6 +60,13 @@ npm run build   # construit le site complet dans out/
 npm run check   # construit puis lance tous les tests
 ```
 
+## Firebase
+
+- Firestore range la banque de prompts : `categories/{id}`, `prompts/p01…p35`, `config/library`. La conversion est dans `lib/prompts-model.js`.
+- `content/prompts.json` reste la référence. On modifie ce fichier, puis `npm run firestore:push` envoie les données et les règles de sécurité (`firestore.rules` : lecture publique, écriture fermée). `npm run firestore:check` vérifie que Firestore est identique au fichier.
+- Le site est construit avec `content/prompts.json`. Dans le navigateur, il relit Firestore si `.env.local` contient la configuration (`lib/firebase.js`). Sans Firebase, il reste complet.
+- La clé de compte de service est dans `%USERPROFILE%\.aihub\service-account.json`, **jamais** dans le projet, OneDrive ou Git.
+
 ## Adresses des pages
 
 L'adresse d'une page est le chemin Google Sites **sans accents**. L'accueil devient `/`. La liste complète est dans `tests/reference/pages.json` (champ `route`). Exemples :

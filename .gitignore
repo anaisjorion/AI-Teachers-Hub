@@ -12,7 +12,10 @@ next-env.d.ts
 .env.*
 !.env.example
 
-# Firebase
+# Firebase — la clé de compte de service doit rester HORS du projet (%USERPROFILE%\.aihub\),
+# ces lignes ne sont qu'une sécurité supplémentaire.
+*service-account*.json
+*-firebase-adminsdk-*.json
 .firebase/
 firebase-debug.log
 firestore-debug.log

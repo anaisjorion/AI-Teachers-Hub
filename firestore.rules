@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// Règles de sécurité de la base Firestore du AI Hub.
+// - Tout le monde peut LIRE la banque de prompts (le site est public).
+// - Personne ne peut écrire depuis le site : les prompts sont envoyés
+//   uniquement avec « npm run firestore:push » (clé de service, qui ignore ces règles).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /prompts/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /config/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Tout le reste est fermé.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

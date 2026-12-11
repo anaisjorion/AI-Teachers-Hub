@@ -1,9 +1,12 @@
 'use client';
 
 // Banque de prompts — reproduction fidèle de l'application intégrée dans Google Sites
-// (source/embeds/prompt-library__402a8d8b5b74adbc_0.html). Les données viennent de content/prompts.json.
+// (source/embeds/prompt-library__402a8d8b5b74adbc_0.html).
+// Données : la page est construite avec content/prompts.json, puis, dans le navigateur,
+// les prompts sont relus dans Firestore (si Firebase est configuré) pour afficher la version à jour.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { loadPromptLibrary } from '@/lib/firebase';
 import s from './PromptLibrary.module.css';
 
 const STORAGE_KEY = 'bp-classe';
@@ -48,7 +51,16 @@ function copyText(txt, rawRef) {
   });
 }
 
-export default function PromptLibrary({ library }) {
+export default function PromptLibrary({ library: initialLibrary }) {
+  const [library, setLibrary] = useState(initialLibrary);
+  const [source, setSource] = useState('fichier');
+  useEffect(() => {
+    let alive = true;
+    loadPromptLibrary()
+      .then((lib) => { if (alive && lib) { setLibrary(lib); setSource('firestore'); } })
+      .catch((err) => console.warn('Firestore indisponible, prompts du fichier utilisés :', err?.message || err));
+    return () => { alive = false; };
+  }, []);
   const { categories, commonVariables, prompts, followUps } = library;
   const CATS = useMemo(() => Object.fromEntries(categories.map((c) => [c.id, c])), [categories]);
   const LAB = useMemo(() => Object.fromEntries(commonVariables.map((v) => [v.key, v.label])), [commonVariables]);
@@ -128,7 +140,7 @@ export default function PromptLibrary({ library }) {
   };
 
   return (
-    <div className={s.root}>
+    <div className={s.root} data-source={source}>
       <header className={`${s.band} ${s.top}`}>
         <div className={s.wrap}>
           <h1>Banque de prompts pour les cours de langues</h1>
